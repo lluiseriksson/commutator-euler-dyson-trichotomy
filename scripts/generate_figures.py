@@ -190,7 +190,7 @@ def fig2_s4_threshold_and_discriminant_landscape() -> None:
                 color=["#1b9e77", "#0d4f8b", "#b2182b"], s=52, edgecolor="black", zorder=5)
 
     ax2.annotate(
-        r"Balanced corner $u=\frac{1}{6}$:" + "\n" + r"$O(4), U(4) > 0$; $H_4 = -\frac{1}{18} < 0$",
+        r"Balanced corner $\tau=\frac{1}{6}$:" + "\n" + r"$O(4), U(4) > 0$; $H_4 = -\frac{1}{18} < 0$",
         xy=(1.0 / 6.0, -1.0 / 18.0), xytext=(0.055, -0.052),
         arrowprops=dict(arrowstyle="->", color="#b2182b", lw=1.1),
         fontsize=8.3, color="#7a0e1b", weight="bold",
@@ -199,9 +199,9 @@ def fig2_s4_threshold_and_discriminant_landscape() -> None:
 
     ax2.set_xlim(0.0, 0.175)
     ax2.set_ylim(-0.070, 0.125)
-    ax2.set_xlabel(r"Spectral invariant $u = e_4(\mathrm{Sym}(p_A))/e_2(\mathrm{Sym}(p_A))^2 \in [0, 1/6]$")
+    ax2.set_xlabel(r"Spectral invariant $\tau = e_4(\mathrm{Sym}(p_A))/e_2(\mathrm{Sym}(p_A))^2 \in [0, 1/6]$")
     ax2.set_ylabel(r"Normalized discriminant $\Delta / (p_2(u_A)^2 p_2(u_B)^2)$")
-    ax2.set_title(r"(b) Degree-4 Discriminant Floors vs $H_4$ Shattering ($u_A = u_B$)")
+    ax2.set_title(r"(b) Degree-4 Discriminant Floors vs $H_4$ Shattering ($\tau_A = \tau_B$)")
     ax2.grid(True, ls=":", alpha=0.45)
     ax2.legend(loc="upper right", frameon=True, framealpha=0.95)
 
