@@ -54,7 +54,7 @@ We establish four structural theorems governing the expected characteristic poly
 \]
 across classical Dyson symmetry classes ($\beta \in \{1, 2, 4\}$) and arbitrary discrete $S_d$-bi-invariant ensembles.
 
-First (\emph{Universal $S_d$-Bi-Invariant Rank-$1$ Factorization}), for \emph{every} $S_d$-bi-invariant probability measure $\mu$ on $U(d)$ and all $d \ge 2$, we prove via elementary linear algebra on the shift derivation $D_\lambda = \sum_{i=1}^d \partial_{\lambda_i}$ acting on symmetric polynomials of individual degree $\le 2$ that all odd coefficients vanish identically and every even coefficient factorizes into a universal rank-$1$ product
+First (\emph{Universal $S_d$-Bi-Invariant Rank-$1$ Factorization}), for \emph{every} $S_d$-bi-invariant probability measure $\mu$ on $U(d)$, all $d \ge 2$, and all diagonal $A, B \in \Sym_d(\R)$, we prove via elementary linear algebra on the shift derivation $D_\lambda = \sum_{i=1}^d \partial_{\lambda_i}$ acting on symmetric polynomials of individual degree $\le 2$ that all odd coefficients vanish identically and every even coefficient factorizes into a universal rank-$1$ product
 \[
   c_{2j}^\mu(A,B) \;=\; \gamma_{d,j}^\mu \, e_{2j}\!\bigl(\Sym(p_A)\bigr)\, e_{2j}\!\bigl(\Sym(p_B)\bigr),
   \qquad \Sym(p_A) := p_A \boxplusd p_{-A},
@@ -101,13 +101,13 @@ A natural expectation from Weingarten calculus \cite{CollinsSniady2006,CollinsMa
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllll@{}}
 \toprule
-Ensemble ($\mu$) & Class & Multiplier $c_{2j}^\mu / c_{2j}^{U}$ & $d=4$ / $m=4$ Critical Invariant & Real-Rootedness Status \\
+Ensemble ($\mu$) & Class & Multiplier $c_{2j}^\mu / c_{2j}^{U}$ & Degree-$4$ Discriminant Witness & Real-Rootedness Status \\
 \midrule
-Haar $O(d)$ & $\beta = 1$ & $\frac{d+2-j}{d+2} < 1$ (exact all $d, j$) & $\frac{81}{10} = 8.10 < 9$ & $U(d) \!\implies\! O(d)$ (strict interlacing); uncond.\ $d \le 5$ \\
-Haar $U(d)$ & $\beta = 2$ & $1$ (baseline) & $\frac{135}{16} = 8.4375 < 9$ & Unconditional $d \le 5$ (floors $\frac{1}{225}, \frac{25}{5184}$) \\
-Reduced $\mathrm{Sp}(m)$ & $\beta = 4$ & $\prod_{k=0}^{j-1}\frac{2(m+1-k)}{2(m-k)+1} > 1$ & $\frac{c_2^2}{4c_4} = \frac{28}{27} > 1$ ($r=2$) & All-$\beta$ positive at $m=4,r=2$ ($\frac{6\beta+4}{6\beta+3}$) \\
-Complex.\ $\mathrm{Sp}(m)$ & $\beta = 4$ & Kramers-doubled $\E[(x^2-Y)^2]$ & $\Delta = -\frac{512}{175} < 0$ ($m=2$) & \textbf{Shattered} $\forall m \ge 2$ ($\Delta = -4\Var(Y) < 0$) \\
-Walsh--Had.\ $H_4$ & Discrete $S_4$ & $\gamma_{4,1}=\frac{1}{3},\;\gamma_{4,2}=\frac{3}{2}$ & $\frac{27}{2} = 13.50 > 9$ & \textbf{Shattered} at $(1,1,-1,-1)$ ($\Delta = -\frac{128}{9}$) \\
+Haar $O(d)$ & $\beta = 1$ & $\frac{d+2-j}{d+2} < 1$ (exact all $d, j$) & $\gamma_{4,2}/\gamma_{4,1}^2 = \frac{81}{10} < 9$ & $U(d) \!\implies\! O(d)$ (strict interlacing); uncond.\ $d \le 5$ \\
+Haar $U(d)$ & $\beta = 2$ & $1$ (baseline) & $\gamma_{4,2}/\gamma_{4,1}^2 = \frac{135}{16} < 9$ & Unconditional $d \le 5$ (floors $\frac{1}{225}, \frac{25}{5184}$) \\
+Reduced $\mathrm{Sp}(m)$ & $\beta = 4$ & $\prod_{k=0}^{j-1}\frac{2(m+1-k)}{2(m-k)+1} > 1$ & $c_2^2/(4c_4) = \frac{28}{27} > 1$ ($m\!=\!4,r\!=\!2$) & All-$\beta$ positive at $m=4,r=2$ ($\frac{6\beta+4}{6\beta+3}$) \\
+Complex.\ $\mathrm{Sp}(m)$ & $\beta = 4$ & Halmos-doubled $\E[(x^2-Y)^2]$ & $c_2^2/(4c_4) = \frac{14}{15} < 1$ ($m\!=\!2$) & \textbf{Shattered} $\forall m \ge 2$ ($\Delta = -4\Var(Y) < 0$) \\
+Walsh--Had.\ $H_4$ & Discrete $S_4$ & $\gamma_{4,1}=\frac{1}{3},\;\gamma_{4,2}=\frac{3}{2}$ & $\gamma_{4,2}/\gamma_{4,1}^2 = \frac{27}{2} > 9$ & \textbf{Shattered} at $(1,1,-1,-1)$ ($\Delta = -\frac{128}{9}$) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -210,10 +210,10 @@ each summand selects exactly one entry from row $p$ and one entry from column $p
 
 \begin{lemma}[Bidiagonal Rank--Nullity on $V_{d,k}^{\le 2}$]
 \label{lem:bidiag}
-For every $d \ge 2$ and every $k \in \{1, \dots, d\}$:
+For every $d \ge 2$ and every $k \in \{0, 1, \dots, d\}$ (with $V_{d,0}^{\le 2} = \R$ spanned by $\mathcal{B}_{d,0} := \{1\}$):
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
   \item The set $\mathcal{B}_{d,k} := \{b_{k,r}(\lambda) := e_r(\lambda)\,e_{k-r}(\lambda) : 0 \le r \le \lfloor k/2 \rfloor\}$ is a basis of $V_{d,k}^{\le 2}$, so $\dim V_{d,k}^{\le 2} = \lfloor k/2 \rfloor + 1$.
-  \item The shift derivation $D_\lambda : V_{d,k}^{\le 2} \to V_{d,k-1}^{\le 2}$ acts on $\mathcal{B}_{d,k}$ by
+  \item For every $k \in \{1, \dots, d\}$, the shift derivation $D_\lambda : V_{d,k}^{\le 2} \to V_{d,k-1}^{\le 2}$ acts on $\mathcal{B}_{d,k}$ by
   \begin{equation}
   \label{eq:D-action}
     D_\lambda\bigl(e_r e_{k-r}\bigr)
@@ -370,7 +370,7 @@ If $r_U$ has $m$ simple strictly positive roots $0 < y_1^U < \cdots < y_m^U$, th
 \end{corollary}
 
 \begin{proof}
-Applying $(d+4) + x\frac{d}{dx}$ to $x^\epsilon r_U(x^2)$ gives $x^\epsilon\bigl((d+4+\epsilon)r_U(y) + 2 y r_U'(y)\bigr)\big|_{y=x^2}$. Dividing by $2(d+2)$ yields \eqref{eq:rolle-reduced} with $\alpha + 1 = \frac{d+4+\epsilon}{2} = \lceil d/2 \rceil + 2 \ge 3$. If $0 < y_1^U < \cdots < y_m^U$ are simple roots of $r_U$, the smooth function $f(y) := y^{\alpha+1} r_U(y)$ vanishes at $0, y_1^U, \dots, y_m^U$. By Rolle's theorem, $f'(y)$—and hence $r_O(y)$—has at least one root in each of the $m$ open intervals $(0, y_1^U), (y_1^U, y_2^U), \dots, (y_{m-1}^U, y_m^U)$. Since $\deg r_O = m$, these account for all $m$ roots of $r_O$, proving strict interlacing. The non-strict case follows immediately by continuity of polynomial roots under an arbitrarily small perturbation splitting repeated roots of $r_U$ in $(0, \infty)$ (or equivalently via Borcea--Br\"and\'en differential preservation \cite{BorceaBranden2009}).
+Applying $(d+4) + x\frac{d}{dx}$ to $x^\epsilon r_U(x^2)$ gives $x^\epsilon\bigl((d+4+\epsilon)r_U(y) + 2 y r_U'(y)\bigr)\big|_{y=x^2}$. Dividing by $2(d+2)$ yields \eqref{eq:rolle-reduced} with $\alpha + 1 = \frac{d+4+\epsilon}{2} = \lceil d/2 \rceil + 2 \ge 3$. If $0 < y_1^U < \cdots < y_m^U$ are simple roots of $r_U$, the smooth function $f(y) := y^{\alpha+1} r_U(y)$ vanishes at $0, y_1^U, \dots, y_m^U$. By Rolle's theorem, $f'(y)$—and hence $r_O(y)$—has at least one root in each of the $m$ open intervals $(0, y_1^U), (y_1^U, y_2^U), \dots, (y_{m-1}^U, y_m^U)$. Since $\deg r_O = m$, these account for all $m$ roots of $r_O$, proving strict interlacing. For the general (non-strict) case where $r_U$ may have repeated roots or roots at $y = 0$, perturb the roots $0 \le y_1^U \le \cdots \le y_m^U$ to distinct strictly positive values $0 < y_1^U(\delta) < \cdots < y_m^U(\delta)$ (e.g.\ $y_k^U(\delta) = y_k^U + k\delta$ for $\delta \downarrow 0$); strict interlacing holds for every $\delta > 0$, and continuity of polynomial roots as $\delta \downarrow 0$ yields $0 \le y_1^O \le y_1^U \le \cdots \le y_m^O \le y_m^U$ (equivalently via Borcea--Br\"and\'en differential preservation \cite{BorceaBranden2009}).
 \end{proof}
 
 \begin{proposition}[Exact ${}_4F_3$ Hypergeometric Kernels and Sturm Certification]
@@ -468,7 +468,7 @@ Since $\frac{7}{30} < \frac{1}{4} < \frac{1}{2} < \frac{13}{20}$, we obtain $p_4
 \label{thm:d45-floors}
 \leavevmode
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
-  \item \textbf{Universal $S_4$ and $S_5$ criteria:} Let $\mu$ be any $S_d$-bi-invariant probability measure on $U(d)$ with $\gamma_{d,1}^\mu > 0$ and $\gamma_{d,2}^\mu \ge 0$. Then $p_A \boxminus_d^\mu p_B$ is real-rooted for \emph{all} $A, B \in \Sym_d(\R)$ if and only if
+  \item \textbf{Universal $S_4$ and $S_5$ criteria:} Let $\mu$ be any $S_d$-bi-invariant probability measure on $U(d)$ with $\gamma_{d,1}^\mu > 0$ and $\gamma_{d,2}^\mu \ge 0$. Then $p_A \boxminus_d^\mu p_B$ (defined on diagonal representatives $A, B \in \Sym_d(\R)$ per Definition~\ref{def:sd-biinv}) is real-rooted for \emph{all} diagonal $A, B \in \Sym_d(\R)$ if and only if
   \begin{equation}
   \label{eq:s45-wall}
     \frac{\gamma_{4,2}^\mu}{(\gamma_{4,1}^\mu)^2} \;\le\; 9 \quad (d = 4),
@@ -511,7 +511,7 @@ All four inequalities are formalized constructively in Lean Theorems~\texttt{dis
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_s4_threshold_and_discriminant_landscape.pdf}
-\caption{\textbf{(a)} The universal $S_4$-bi-invariant real-rootedness threshold $\gamma_{4,2}^\mu/(\gamma_{4,1}^\mu)^2 \le 9$ sharply separates Haar $O(4)$ ($\frac{81}{10}$) and Haar $U(4)$ ($\frac{135}{16}$) from the $576$-element discrete Walsh--Hadamard ensemble $H_4$ ($\frac{27}{2}$). \textbf{(b)} Exact normalized discriminant $\Delta/(p_2(A)^2p_2(B)^2)$ along $u_A = u_B = u \in [0, 1/6]$: $O(4)$ and $U(4)$ stay strictly above their sharp floors $+\frac{2}{405}$ and $+\frac{1}{225}$ at the balanced projection corner $u = \frac{1}{6}$, whereas $H_4$ crosses zero at $u = \frac{1}{3\sqrt{6}}$ and plunges to $-\frac{1}{18}$.}
+\caption{\textbf{(a)} The universal $S_4$-bi-invariant real-rootedness threshold $\gamma_{4,2}^\mu/(\gamma_{4,1}^\mu)^2 \le 9$ sharply separates Haar $O(4)$ ($\frac{81}{10}$) and Haar $U(4)$ ($\frac{135}{16}$) from the $576$-element discrete Walsh--Hadamard ensemble $H_4$ ($\frac{27}{2}$). \textbf{(b)} Exact normalized discriminant $\Delta/(p_2(u_A)^2p_2(u_B)^2)$ along $u_A = u_B = u \in [0, 1/6]$: $O(4)$ and $U(4)$ stay strictly above their sharp floors $+\frac{2}{405}$ and $+\frac{1}{225}$ at the balanced projection corner $u = \frac{1}{6}$, whereas $H_4$ crosses zero at $u = \frac{1}{3\sqrt{6}}$ and plunges to $-\frac{1}{18}$.}
 \label{fig:s4-wall}
 \end{figure}
 
@@ -563,7 +563,7 @@ We now complete Dyson's threefold way \cite{Dyson1962} by analyzing the compact 
 \end{theorem}
 
 \begin{proof}
-(a) In $\HH^m$, two generic quaternionic lines $P_1$ and $U Q_1 U^*$ have a single principal angle $\theta \in [0,\pi/2]$ with $t = \cos^2\theta \sim \mathrm{Beta}(2, 2m-2)$ (the $\beta = 4$, $r=s=1$ Jacobi MANOVA law \cite{Forrester2010}, since $\alpha_4 = \frac{4}{2}(1-1+1) = 2$ and $\gamma_4 = \frac{4}{2}(m-1-1+1) = 2m-2$). Because $\iota(P_1)$ and $\iota(U Q_1 U^*)$ commute with the quaternionic anti-unitary structure $J$, the nonzero eigenvalues $\pm\sqrt{t(1-t)}$ of $i[\iota(P_1), \iota(U Q_1 U^*)]$ occur with Kramers multiplicity $2$, giving
+(a) In $\HH^m$, two generic quaternionic lines $P_1$ and $U Q_1 U^*$ have a single principal angle $\theta \in [0,\pi/2]$ with $t = \cos^2\theta \sim \mathrm{Beta}(2, 2m-2)$ (the $\beta = 4$, $r=s=1$ Jacobi MANOVA law \cite{Forrester2010}, since $\alpha_4 = \frac{4}{2}(1-1+1) = 2$ and $\gamma_4 = \frac{4}{2}(m-1-1+1) = 2m-2$). By the quaternionic Halmos two-projection decomposition \cite{Halmos1969}, there exists a symplectic unitary $W \in \mathrm{Sp}(m)$ simultaneously bringing $P_1$ and $U Q_1 U^*$ into a real $2 \times 2$ projection block (with $P_1 = \diag(1,0)$ and $U Q_1 U^* = \left(\begin{smallmatrix} \cos^2\theta & \cos\theta\sin\theta \\ \cos\theta\sin\theta & \sin^2\theta \end{smallmatrix}\right)$) plus an $(m-2)$-dimensional zero block. Applying the complexification $\iota : \calH_m(\HH) \hookrightarrow \calH_{2m}(\C)$ tensors every real entry with $I_2$, so $\iota(W)\,i[\iota(P_1), \iota(U Q_1 U^*)]\,\iota(W)^*$ is block-diagonal with two identical copies of $i\left(\begin{smallmatrix} 0 & \cos\theta\sin\theta \\ -\cos\theta\sin\theta & 0 \end{smallmatrix}\right)$ and $2m-4$ zeros. Hence the nonzero eigenvalues $\pm\sqrt{t(1-t)}$ occur with exact multiplicity $2$ (a phenomenon specific to two projections—unlike generic non-commuting pairs in $\calH_m(\HH)$, where $i[\iota(A),\iota(B)]$ anticommutes with the anti-unitary structure $J$ and need not have doubled eigenvalues), giving
 \[
   \det_{\C^{2m}}\!\bigl(xI_{2m} - i[\iota(P_1), \iota(UQ_1U^*)]\bigr) \;=\; x^{2m-4}(x^2 - Y)^2
   \;=\; x^{2m-4}(x^4 - 2 Y x^2 + Y^2),
@@ -651,14 +651,14 @@ We conclude with three concrete open problems directly motivated by our theorems
 By Proposition~\ref{prop:4F3}, $z_d^U$ and $z_d^O$ are strictly real-rooted for $d = 2, \dots, 14$, and by Corollary~\ref{cor:interlacing}, real-rootedness of $z_d^U$ (respectively $p_A \boxminus_d^{U(d)} p_B$) implies real-rootedness of $z_d^O$ (respectively $p_A \boxminus_d^{O(d)} p_B$) for all $d$. Prove that the terminating ${}_4F_3$ polynomial $z_d^U(x)$ in \eqref{eq:4F3-kernels} is real-rooted for \emph{all} $d \ge 2$, and determine whether the triple multiplicative factorization $p_A \boxminus_d^{U(d)} p_B = \Sym(p_A) \boxtimesd \Sym(p_B) \boxtimesd z_d^U$ preserves real-rootedness for all $A, B \in \calH_d(\C)$ when $d \ge 6$.
 \end{openproblem}
 
-\begin{openproblem}[Rank-$1$ Structure and Real-Rootedness for Reduced $\mathrm{Sp}(m)$ Commutators]
+\begin{openproblem}[All-$(m,r,s)$ Reduced $\mathrm{Sp}(m)$ Multiplier Law and Complexified Spectrum]
 \label{op:sp-reduced}
-Theorem~\ref{thm:dyson-sp}(a) shows that complexified $\mathrm{Sp}(m)$ commutators shatter real-rootedness for every $m \ge 2$, while Theorem~\ref{thm:dyson-sp}(b) establishes the super-unitary Selberg multiplier \eqref{eq:beta4-mult} for the Kramers-reduced polynomial of two quaternionic projections (proved at top degree for all $m \ge 2j$ and Pfaffian-certified for all coefficients at $m = 4, \dots, 8$). Does the Kramers-reduced polynomial $\E_{U \sim \mathrm{Sp}(m)}\det_{\HH}^{1/2}(xI_m - i[A, UBU^*])$ obey Theorem~\ref{thm:rank1}'s universal rank-$1$ factorization and the multiplier law \eqref{eq:beta4-mult} for \emph{arbitrary} $A, B \in \calH_m(\HH)$, and is it real-rooted for all $m$?
+Theorem~\ref{thm:dyson-sp}(a) shows that complexified $\mathrm{Sp}(m)$ commutators of rank-$1$ projections shatter real-rootedness for every $m \ge 2$, while Theorem~\ref{thm:dyson-sp}(b) establishes the super-unitary Selberg multiplier \eqref{eq:beta4-mult} for the Kramers-reduced polynomial $\chi_{m,r,s}^{\mathrm{Sp}(m),\mathrm{red}}(x)$ of two quaternionic projections (well-defined because quaternionic Halmos decomposition makes $\det_{\C^{2m}}(xI_{2m} - i[\iota(P_r), \iota(UQ_sU^*)]) = (x^{m-2r}\prod_{k=1}^r(x^2 - t_k(1-t_k)))^2$ an exact square; proved analytically at top degree $j = r = s$ for all $m \ge 2j$ and Pfaffian-certified for all $52$ coefficients at $4 \le m \le 8$). First, prove the multiplier law $c_{2j}^{\mathrm{Sp}(m),\mathrm{red}}(P_r, Q_s)/c_{2j}^{U(m)}(P_r, Q_s) = \prod_{k=0}^{j-1}\frac{2(m+1-k)}{2(m-k)+1}$ analytically for all $m$, all $1 \le j \le r \le s$ ($r+s \le m$), and determine whether $\chi_{m,r,s}^{\mathrm{Sp}(m),\mathrm{red}}(x)$ is real-rooted for all $(m,r,s)$. Second, for arbitrary $A, B \in \calH_m(\HH)$ (where $\det_{\C^{2m}}(xI_{2m} - i[\iota(A), \iota(UBU^*)])$ is no longer generically a perfect square because $i[\iota(A), \iota(UBU^*)]$ anticommutes with $J$), classify which spectral pairs $(A,B)$ avoid real-rootedness shattering under $\mathrm{Sp}(m)$.
 \end{openproblem}
 
 \begin{openproblem}[Higher-Degree $S_d$-Bi-Invariant Walls and $t$-Design Sufficiency]
 \label{op:designs}
-Theorem~\ref{thm:d45-floors} establishes the exact $S_4$-bi-invariant real-rootedness boundary $\gamma_{4,2}^\mu / (\gamma_{4,1}^\mu)^2 \le 9$ (and $\le \frac{144}{25}$ at $d=5$), showing that $2$-design/Hadamard ensembles ($H_4$, ratio $\frac{27}{2}$) can shatter real-rootedness while Haar $O(4)$ and $U(4)$ sit strictly inside the safe region. Since $c_4^\mu$ is a degree-$4$ polynomial in $U$ and $U^*$, any unitary or orthogonal $4$-design reproduces $p_A \boxminus_4^\mu p_B$ identically (and hence is real-rooted). What is the exact minimum design order $t(d)$—or sharp multi-coefficient semialgebraic region in $(\gamma_{d,1}^\mu, \dots, \gamma_{d,\lfloor d/2 \rfloor}^\mu)$—guaranteeing universal real-rootedness of $p_A \boxminus_d^\mu p_B$ for $d \ge 6$?
+Theorem~\ref{thm:d45-floors} establishes the exact $S_4$-bi-invariant real-rootedness boundary $\gamma_{4,2}^\mu / (\gamma_{4,1}^\mu)^2 \le 9$ (and $\le \frac{144}{25}$ at $d=5$) on diagonal representatives $A, B \in \Sym_d(\R)$, showing that $2$-design/Hadamard ensembles ($H_4$, ratio $\frac{27}{2}$) can shatter real-rootedness while Haar $O(4)$ and $U(4)$ sit strictly inside the safe region. Since $c_4^\mu$ is a degree-$4$ polynomial in $U$ and $U^*$, any unitary or orthogonal $4$-design reproduces $p_A \boxminus_4^\mu p_B$ identically (and hence is real-rooted). What is the exact minimum design order $t(d)$—or sharp multi-coefficient semialgebraic region in $(\gamma_{d,1}^\mu, \dots, \gamma_{d,\lfloor d/2 \rfloor}^\mu)$—guaranteeing universal real-rootedness of $p_A \boxminus_d^\mu p_B$ for $d \ge 6$?
 \end{openproblem}
 
 \paragraph{AI-Assistance Disclosure.}

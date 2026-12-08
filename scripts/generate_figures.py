@@ -200,7 +200,7 @@ def fig2_s4_threshold_and_discriminant_landscape() -> None:
     ax2.set_xlim(0.0, 0.175)
     ax2.set_ylim(-0.070, 0.125)
     ax2.set_xlabel(r"Spectral invariant $u = e_4(\mathrm{Sym}(p_A))/e_2(\mathrm{Sym}(p_A))^2 \in [0, 1/6]$")
-    ax2.set_ylabel(r"Normalized discriminant $\Delta / (p_2(A)^2 p_2(B)^2)$")
+    ax2.set_ylabel(r"Normalized discriminant $\Delta / (p_2(u_A)^2 p_2(u_B)^2)$")
     ax2.set_title(r"(b) Degree-4 Discriminant Floors vs $H_4$ Shattering ($u_A = u_B$)")
     ax2.grid(True, ls=":", alpha=0.45)
     ax2.legend(loc="upper right", frameon=True, framealpha=0.95)
