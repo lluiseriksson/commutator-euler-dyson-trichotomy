@@ -1,0 +1,9 @@
+{
+  "all_passed": true,
+  "balanced_disc": "-128/9",
+  "gamma2": "1/3",
+  "gamma4": "3/2",
+  "id": "C11",
+  "pairs_verified": 16,
+  "title": "Exact 576-Element Walsh-Hadamard S_4-Bi-Invariant Ensemble: Rank-1 (1/3, 3/2) & Shattering (-128/9)"
+}

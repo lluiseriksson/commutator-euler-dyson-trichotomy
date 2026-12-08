@@ -1,0 +1,9 @@
+{
+  "H4_ratio": "27/2",
+  "O4_ratio": "81/10",
+  "U4_ratio": "135/16",
+  "all_passed": true,
+  "id": "C12",
+  "threshold": "9",
+  "title": "Exact Sharp S_4-Bi-Invariant Real-Rootedness Threshold gamma_{4,2}/gamma_{4,1}^2 <= 9"
+}

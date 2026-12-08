@@ -1,0 +1,11 @@
+{
+  "all_passed": true,
+  "floors": {
+    "d4_O_floor": "2/405",
+    "d4_U_floor": "1/225",
+    "d5_O_floor": "275/63504",
+    "d5_U_floor": "25/5184"
+  },
+  "id": "C09",
+  "title": "Sharp Degree-4 and Degree-5 Unitary and Orthogonal Discriminant Floors"
+}

@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "commutator_euler_ratio": "5/6",
+  "distinct_from_euler": true,
+  "e2_anti_O_coeff": "-1/18",
+  "e2_anti_U_coeff": "-1/10",
+  "id": "C15",
+  "ratio_O_to_U": "5/9",
+  "title": "Exact Anticommutator {A, OBO^T} vs {A, UBU^*} Breakdown of Euler Ratio at d=4"
+}

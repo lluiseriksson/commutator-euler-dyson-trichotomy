@@ -1,0 +1,53 @@
+{
+  "all_passed": true,
+  "coefficients_verified": 52,
+  "id": "C07",
+  "samples": [
+    {
+      "m": 4,
+      "r": 2,
+      "top_ratio": "80/63"
+    },
+    {
+      "m": 5,
+      "r": 2,
+      "top_ratio": "40/33"
+    },
+    {
+      "m": 6,
+      "r": 2,
+      "top_ratio": "168/143"
+    },
+    {
+      "m": 6,
+      "r": 3,
+      "top_ratio": "560/429"
+    },
+    {
+      "m": 7,
+      "r": 2,
+      "top_ratio": "224/195"
+    },
+    {
+      "m": 7,
+      "r": 3,
+      "top_ratio": "896/715"
+    },
+    {
+      "m": 8,
+      "r": 2,
+      "top_ratio": "96/85"
+    },
+    {
+      "m": 8,
+      "r": 3,
+      "top_ratio": "1344/1105"
+    },
+    {
+      "m": 8,
+      "r": 4,
+      "top_ratio": "16128/12155"
+    }
+  ],
+  "title": "Exact beta=4 Pfaffian Verification of Unified Dyson beta-Multiplier Law (m=4..8)"
+}

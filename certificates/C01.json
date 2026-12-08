@@ -1,0 +1,88 @@
+{
+  "all_passed": true,
+  "cases_verified": 77,
+  "id": "C01",
+  "sample": [
+    {
+      "d": 2,
+      "dim_cod": 1,
+      "dim_dom": 1,
+      "k": 1,
+      "nullity": 0,
+      "rank": 1
+    },
+    {
+      "d": 2,
+      "dim_cod": 1,
+      "dim_dom": 2,
+      "k": 2,
+      "nullity": 1,
+      "rank": 1
+    },
+    {
+      "d": 3,
+      "dim_cod": 1,
+      "dim_dom": 1,
+      "k": 1,
+      "nullity": 0,
+      "rank": 1
+    },
+    {
+      "d": 3,
+      "dim_cod": 1,
+      "dim_dom": 2,
+      "k": 2,
+      "nullity": 1,
+      "rank": 1
+    },
+    {
+      "d": 3,
+      "dim_cod": 2,
+      "dim_dom": 2,
+      "k": 3,
+      "nullity": 0,
+      "rank": 2
+    },
+    {
+      "d": 4,
+      "dim_cod": 1,
+      "dim_dom": 1,
+      "k": 1,
+      "nullity": 0,
+      "rank": 1
+    },
+    {
+      "d": 12,
+      "dim_cod": 5,
+      "dim_dom": 5,
+      "k": 9,
+      "nullity": 0,
+      "rank": 5
+    },
+    {
+      "d": 12,
+      "dim_cod": 5,
+      "dim_dom": 6,
+      "k": 10,
+      "nullity": 1,
+      "rank": 5
+    },
+    {
+      "d": 12,
+      "dim_cod": 6,
+      "dim_dom": 6,
+      "k": 11,
+      "nullity": 0,
+      "rank": 6
+    },
+    {
+      "d": 12,
+      "dim_cod": 6,
+      "dim_dom": 7,
+      "k": 12,
+      "nullity": 1,
+      "rank": 6
+    }
+  ],
+  "title": "Exact Bidiagonal Rank-Nullity Theorem (Pillar 1): dim ker(D_A) = 1 (even k), 0 (odd k)"
+}

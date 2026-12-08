@@ -1,0 +1,49 @@
+{
+  "all_passed": true,
+  "id": "C03",
+  "rows": [
+    {
+      "c2O": "2/9",
+      "d": 4,
+      "ratio_c2": "5/6",
+      "ratio_c4": "2/3"
+    },
+    {
+      "c2O": "5/28",
+      "d": 5,
+      "ratio_c2": "6/7",
+      "ratio_c4": "5/7"
+    },
+    {
+      "c2O": "3/20",
+      "d": 6,
+      "ratio_c2": "7/8",
+      "ratio_c4": "3/4"
+    },
+    {
+      "c2O": "7/54",
+      "d": 7,
+      "ratio_c2": "8/9",
+      "ratio_c4": "7/9"
+    },
+    {
+      "c2O": "4/35",
+      "d": 8,
+      "ratio_c2": "9/10",
+      "ratio_c4": "4/5"
+    },
+    {
+      "c2O": "9/88",
+      "d": 9,
+      "ratio_c2": "10/11",
+      "ratio_c4": "9/11"
+    },
+    {
+      "c2O": "5/54",
+      "d": 10,
+      "ratio_c2": "11/12",
+      "ratio_c4": "5/6"
+    }
+  ],
+  "title": "Exact O(d) H_4-Collapsed Weingarten Verification of Euler Ratios (d+1)/(d+2) and d/(d+2) (d=4..10)"
+}

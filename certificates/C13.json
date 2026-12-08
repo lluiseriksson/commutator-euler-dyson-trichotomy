@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "c2": "32/5",
+  "c4": "384/35",
+  "disc": "-512/175",
+  "id": "C13",
+  "poly": "x^4 - (32/5) x^2 + 384/35",
+  "real_roots_count": 0,
+  "title": "Exact Symplectic Sp(2) (d=4) Kramers-Variance Shattering Witness"
+}

@@ -1,0 +1,670 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\boxminusG}[1]{\mathbin{\boxminus_{#1}}}
+\newcommand{\boxplusd}{\mathbin{\boxplus_d}}
+\newcommand{\boxtimesd}{\mathbin{\boxtimes_d}}
+
+\title{\textbf{The Universal Orthogonal--Unitary Euler-Derivative Law, $S_d$-Bi-Invariant Rank-$1$ Factorization, Sharp Degree-$4/5$ Discriminant Floors, and the Dyson $\beta$-Trichotomy for Finite Free Commutators}}
+\author{Lluis Eriksson\\
+\small\texttt{editor@airr.science}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four structural theorems governing the expected characteristic polynomial of random matrix commutators,
+\[
+  (p_A \boxminus_d^\mu p_B)(x) \;:=\; \E_{U \sim \mu}\det\!\bigl(x I_d - i[A, U B U^*]\bigr)
+  \;=\; x^d + \sum_{j=1}^{\lfloor d/2 \rfloor} (-1)^j c_{2j}^\mu(A,B)\,x^{d-2j},
+\]
+across classical Dyson symmetry classes ($\beta \in \{1, 2, 4\}$) and arbitrary discrete $S_d$-bi-invariant ensembles.
+
+First (\emph{Universal $S_d$-Bi-Invariant Rank-$1$ Factorization}), for \emph{every} $S_d$-bi-invariant probability measure $\mu$ on $U(d)$ and all $d \ge 2$, we prove via elementary linear algebra on the shift derivation $D_\lambda = \sum_{i=1}^d \partial_{\lambda_i}$ acting on symmetric polynomials of individual degree $\le 2$ that all odd coefficients vanish identically and every even coefficient factorizes into a universal rank-$1$ product
+\[
+  c_{2j}^\mu(A,B) \;=\; \gamma_{d,j}^\mu \, e_{2j}\!\bigl(\Sym(p_A)\bigr)\, e_{2j}\!\bigl(\Sym(p_B)\bigr),
+  \qquad \Sym(p_A) := p_A \boxplusd p_{-A},
+\]
+yielding the exact triple finite free multiplicative factorization $p_A \boxminus_d^\mu p_B = \Sym(p_A) \boxtimesd \Sym(p_B) \boxtimesd z_d^\mu$.
+
+Second (\emph{The Universal Orthogonal--Unitary Euler-Derivative Law}), combining rank-$1$ factorization with Halmos's two-projection decomposition and Selberg's Jacobi integral yields an elementary six-line proof—bypassing Weingarten calculus and immanants entirely—that for \emph{all} $d \ge 2$ and \emph{all} real symmetric $A, B \in \Sym_d(\R)$,
+\begin{align*}
+  (p_A \boxminus_d^{O(d)} p_B)(x)
+  &\;=\; \frac{1}{2(d+2)}\!\left((d+4) + x\frac{d}{dx}\right)\!(p_A \boxminus_d^{U(d)} p_B)(x),\\
+  c_{2j}^{O(d)}(A,B) &\;=\; \frac{d+2-j}{d+2}\,c_{2j}^{U(d)}(A,B).
+\end{align*}
+By Rolle's theorem on $y^{\lceil d/2\rceil + 2} r_U(y)$, $U(d)$-real-rootedness \emph{unconditionally implies} $O(d)$-real-rootedness with strict contraction and root interlacing $0 < y_1^O < y_1^U < \cdots < y_m^O < y_m^U$ toward the origin. Both hypergeometric ${}_4F_3$ kernel polynomials $z_d^U, z_d^O$ are Sturm-certified strictly real-rooted for $d = 2, \dots, 14$, the exact same multiplier $\frac{d+2-j}{d+2}$ governs the Weyl--Koike--Terada dimension ratio $\dim_{U(d)}(2^j,1^{d-2j})/\dim_{O(d)}(2^j) = (j+1)\frac{d+2-j}{d+2}$, and the law is strictly intrinsic to commutators (breaking for anticommutators $\{A, OBO^T\}$ at $d=4$ with ratio $\frac{5}{9} \neq \frac{5}{6}$).
+
+Third (\emph{Sharp Degree-$4/5$ Discriminant Floors and Universal $S_4$ Threshold $9$}), we prove unconditional real-rootedness of $p_A \boxminus_d^G p_B$ for $G \in \{O(d), U(d)\}$ at $d \in \{4, 5\}$ with sharp normalized discriminant floors $\frac{1}{225}$ ($U(4)$), $\frac{2}{405}$ ($O(4)$), $\frac{25}{5184}$ ($U(5)$), and $\frac{275}{63504}$ ($O(5)$), attained on balanced projections. For general $S_4$-bi-invariant ensembles $\mu$, universal real-rootedness holds if and only if $\gamma_{4,2}^\mu / (\gamma_{4,1}^\mu)^2 \le 9$, sharply separating $O(4)$ ($\frac{81}{10}$) and $U(4)$ ($\frac{135}{16}$) from the $576$-element discrete Walsh--Hadamard ensemble $P_1 H_4 P_2$ ($\frac{27}{2} > 9$, exact discriminant $-\frac{128}{9} < 0$).
+
+Fourth (\emph{Dyson $\beta$-Trichotomy and Symplectic Kramers-Variance Shattering}), we prove that the complexified $\mathrm{Sp}(m)$ commutator ($\beta = 4$) \emph{unconditionally shatters} real-rootedness for every $m \ge 2$ on quaternionic rank-$1$ projections via Kramers degeneracy ($\Delta = -4\Var(Y) < 0$; at $m=2$, $x^4 - \frac{32}{5}x^2 + \frac{384}{35}$ has $\Delta = -\frac{512}{175}$ and zero real roots). By contrast, the Kramers-reduced $\beta = 4$ polynomial obeys the super-unitary Selberg multiplier $\prod_{k=0}^{j-1}\frac{2(m+1-k)}{2(m-k)+1} > 1$ (certified via de Bruijn Pfaffians for $m = 4, \dots, 8$) and maintains strict degree-$4$ discriminant ratio $\frac{6\beta+4}{6\beta+3} > 1$ for all $\beta > 0$.
+
+Core algebraic identities and witnesses are verified in standalone zero-import Lean~4.36.0 ($28$ theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}) alongside an AST-audited zero-float exact-$\Q$ verifier ($16$ SHA-256 certificates) and $79$ adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Finite free probability, initiated by Marcus, Spielman, and Srivastava \cite{MarcusSpielmanSrivastava2022} and developed further in \cite{Marcus2021,ArizmendiGarzaVargasPerales2023}, replaces asymptotic free random variables by deterministic $d \times d$ matrices conjugated by Haar-random classical groups, tracking expected characteristic polynomials rather than limiting moments. For addition $A + U B U^*$ and multiplication $A U B U^*$, the unitary ($U(d)$, $\beta = 2$) and orthogonal ($O(d)$, $\beta = 1$) averages coincide identically \cite{MarcusSpielmanSrivastava2022}:
+\[
+  \E_{O \sim O(d)}\det(xI_d - A - OBO^T)
+  \;=\; \E_{U \sim U(d)}\det(xI_d - A - UBU^*)
+  \;=\; (p_A \boxplusd p_B)(x).
+\]
+In stark contrast, the \emph{finite free commutator}
+\begin{equation}
+\label{eq:comm-def}
+  (p_A \boxminus_d^G p_B)(x) \;:=\; \E_{U \sim \mathrm{Haar}(G)} \det\!\bigl(x I_d - i[A, U B U^*]\bigr)
+\end{equation}
+(the finite-dimensional counterpart of the Nica--Speicher free commutator \cite{NicaSpeicher1998}) breaks orthogonal--unitary coincidence immediately at degree $2$: for traceless $A, B \in \Sym_d(\R)$, the $x^{d-2}$ coefficient under $O(d)$ differs from $U(d)$ by the factor $\frac{d+1}{d+2}$.
+
+A natural expectation from Weingarten calculus \cite{CollinsSniady2006,CollinsMatsumoto2009} is that comparing $O(d)$ and $U(d)$ commutator polynomials at higher degree $2j$ should require intricate coset-type expansions over pair partitions of $4j$ elements and non-factorizing mixtures of power-sum invariants $p_\lambda(A) p_\mu(B)$. The central discovery of this paper is the exact opposite: \emph{every} $S_d$-bi-invariant commutator polynomial obeys a universal rank-$1$ spectral factorization, and the orthogonal and unitary commutator polynomials are locked together for \emph{all} dimensions $d \ge 2$ and \emph{all} real symmetric matrices $A, B$ by a single first-order Euler differential operator.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the Dyson $\beta$-trichotomy and discrete $S_4$-bi-invariant separation for finite free commutators $i[A, UBU^*]$.}
+\label{tab:trichotomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Ensemble ($\mu$) & Class & Multiplier $c_{2j}^\mu / c_{2j}^{U}$ & $d=4$ / $m=4$ Critical Invariant & Real-Rootedness Status \\
+\midrule
+Haar $O(d)$ & $\beta = 1$ & $\frac{d+2-j}{d+2} < 1$ (exact all $d, j$) & $\frac{81}{10} = 8.10 < 9$ & $U(d) \!\implies\! O(d)$ (strict interlacing); uncond.\ $d \le 5$ \\
+Haar $U(d)$ & $\beta = 2$ & $1$ (baseline) & $\frac{135}{16} = 8.4375 < 9$ & Unconditional $d \le 5$ (floors $\frac{1}{225}, \frac{25}{5184}$) \\
+Reduced $\mathrm{Sp}(m)$ & $\beta = 4$ & $\prod_{k=0}^{j-1}\frac{2(m+1-k)}{2(m-k)+1} > 1$ & $\frac{c_2^2}{4c_4} = \frac{28}{27} > 1$ ($r=2$) & All-$\beta$ positive at $m=4,r=2$ ($\frac{6\beta+4}{6\beta+3}$) \\
+Complex.\ $\mathrm{Sp}(m)$ & $\beta = 4$ & Kramers-doubled $\E[(x^2-Y)^2]$ & $\Delta = -\frac{512}{175} < 0$ ($m=2$) & \textbf{Shattered} $\forall m \ge 2$ ($\Delta = -4\Var(Y) < 0$) \\
+Walsh--Had.\ $H_4$ & Discrete $S_4$ & $\gamma_{4,1}=\frac{1}{3},\;\gamma_{4,2}=\frac{3}{2}$ & $\frac{27}{2} = 13.50 > 9$ & \textbf{Shattered} at $(1,1,-1,-1)$ ($\Delta = -\frac{128}{9}$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Overview of main results.}
+Our results organize into four self-contained theorems (summarized in Table~\ref{tab:trichotomy}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Universal $S_d$-bi-invariant rank-$1$ factorization (Theorem~\ref{thm:rank1}).}
+  For any probability measure $\mu$ on $U(d)$ invariant under left and right multiplication by permutation matrices ($P_1 U P_2 \stackrel{d}{=} U$ for all $P_1, P_2 \in S_d$), the commutator characteristic polynomial $\det(xI_d - i[A, UBU^*])$ has individual degree at most $2$ in each eigenvalue of $A$ and of $B$. On the space $V_{d,k}^{\le 2}$ of degree-$k$ symmetric polynomials of individual degree $\le 2$, the shift derivation $D_\lambda = \sum_{i=1}^d \partial_{\lambda_i}$ is represented in the basis $\{e_r e_{k-r}\}$ by an upper-bidiagonal matrix with strictly positive diagonal pivots. Rank--nullity immediately yields $\dim\ker(D_\lambda) = 0$ for odd $k$ and $\dim\ker(D_\lambda) = 1$ for even $k = 2j$, spanned by $e_{2j}(\Sym(p_A))$ where $\Sym(p_A) = p_A \boxplusd p_{-A}$. Consequently, $c_{2j+1}^\mu \equiv 0$, $c_{2j}^\mu(A,B) = \gamma_{d,j}^\mu e_{2j}(\Sym(p_A)) e_{2j}(\Sym(p_B))$, and
+  \begin{equation}
+  \label{eq:triple-mult}
+    p_A \boxminus_d^\mu p_B \;=\; \Sym(p_A) \boxtimesd \Sym(p_B) \boxtimesd z_d^\mu
+  \end{equation}
+  for an explicit kernel polynomial $z_d^\mu$ depending only on $\mu$.
+
+  \item \textbf{The Universal Orthogonal--Unitary Euler-Derivative Law and Rolle interlacing (Theorem~\ref{thm:euler}).}
+  Combining Theorem~\ref{thm:rank1} with Halmos's two-projection theorem \cite{Halmos1969} and Selberg's integral \cite{Selberg1944,ForresterWarnaar2008} yields a complete six-line proof—with zero Weingarten sums—that for all $d \ge 2$ and all $A, B \in \Sym_d(\R)$,
+  \begin{equation}
+  \label{eq:euler-law-intro}
+    (p_A \boxminus_d^{O(d)} p_B)(x)
+    \;=\; \frac{1}{2(d+2)}\!\left((d+4) + x\frac{d}{dx}\right)\!(p_A \boxminus_d^{U(d)} p_B)(x).
+  \end{equation}
+  Because the right-hand side is a Rolle-type Euler differential multiplier on $y = x^2$, real-rootedness of $p_A \boxminus_d^{U(d)} p_B$ \emph{automatically implies} real-rootedness of $p_A \boxminus_d^{O(d)} p_B$, with strict interlacing contraction $0 < y_1^O < y_1^U < \cdots < y_m^O < y_m^U$ toward zero (Corollary~\ref{cor:interlacing}). Moreover, the explicit kernels $z_d^U, z_d^O$ are terminating ${}_4F_3$ hypergeometric polynomials related by the single parameter shift $-d-1 \mapsto -d-2$ (Proposition~\ref{prop:4F3}), are Sturm-certified strictly real-rooted for $d = 2, \dots, 14$, mirror the exact Weyl--Koike--Terada dimension ratio $\dim_{U(d)}(2^j,1^{d-2j})/\dim_{O(d)}(2^j) = (j+1)\frac{d+2-j}{d+2}$ (Proposition~\ref{prop:weyl-ratio}), and fail for anticommutators $\{A, OBO^T\}$ (Proposition~\ref{prop:anticomm}).
+
+  \item \textbf{Sharp degree-$4$ and degree-$5$ discriminant floors and the $S_4$ wall $9$ (Theorem~\ref{thm:d45-floors}).}
+  For $d \in \{4, 5\}$ and arbitrary non-scalar $A, B \in \calH_d(\C)$ (for $U(d)$) or $A, B \in \Sym_d(\R)$ (for $O(d)$), $p_A \boxminus_d^{U(d)} p_B$ and $p_A \boxminus_d^{O(d)} p_B$ are unconditionally real-rooted with sharp normalized discriminant floors $\frac{1}{225}$ ($U(4)$), $\frac{2}{405}$ ($O(4)$), $\frac{25}{5184}$ ($U(5)$), and $\frac{275}{63504}$ ($O(5)$), attained uniquely on balanced projections (proved for $d=5$ via a five-line depressed-cubic Lagrange minimization showing $p_4/p_2^2 \ge \frac{7}{30}$ on $\sum_{i=1}^5 u_i = 0$). For general $S_4$-bi-invariant ensembles $\mu$, universal real-rootedness holds if and only if $\gamma_{4,2}^\mu / (\gamma_{4,1}^\mu)^2 \le 9$; we construct the exact $576$-element discrete Walsh--Hadamard ensemble $P_1 H_4 P_2$ with $\gamma_{4,1}^{H_4} = \frac{1}{3}$, $\gamma_{4,2}^{H_4} = \frac{3}{2}$, ratio $\frac{27}{2} > 9$, shattering real-rootedness with exact discriminant $-\frac{128}{9} < 0$.
+
+  \item \textbf{Dyson $\beta$-trichotomy and symplectic $\mathrm{Sp}(m)$ Kramers-variance shattering (Theorem~\ref{thm:dyson-sp}).}
+  Completing the threefold way \cite{Dyson1962,Forrester2010}, we prove that the complexified $2m \times 2m$ commutator over $\mathrm{Sp}(m)$ ($\beta = 4$) unconditionally breaks real-rootedness for \emph{every} $m \ge 2$ on quaternionic rank-$1$ projections $P_1, Q_1$: Kramers doubling forces $\det_{\C^{2m}}(xI_{2m} - i[\iota(P_1), \iota(UQ_1U^*)]) = x^{2m-4}(x^2 - Y)^2$, whose expectation has discriminant $-4\Var(Y) < 0$ (at $m=2$, $x^4 - \frac{32}{5}x^2 + \frac{384}{35}$ with $\Delta = -\frac{512}{175}$ and zero real roots). By contrast, the Kramers-reduced $\beta = 4$ polynomial for two quaternionic projections exhibits super-unitary expansion $\prod_{k=0}^{j-1}\frac{2(m+1-k)}{2(m-k)+1} > 1$ (proved for top degree $r=s=j$ for all $m \ge 2j$ and Pfaffian-certified for all $52$ coefficients across $m = 4, \dots, 8$) and retains strictly positive degree-$4$ discriminant ratio $\frac{c_2^2}{4c_4} = \frac{6\beta+4}{6\beta+3} > 1$ for all $\beta > 0$.
+\end{enumerate}
+
+\section{Preliminaries and Finite Free Convolutions}
+\label{sec:prelim}
+
+Let $\Sym_d(\R) \subset \calH_d(\C)$ denote the spaces of $d \times d$ real symmetric and complex Hermitian matrices, and let $\calH_m(\HH)$ denote $m \times m$ quaternionic Hermitian (self-dual) matrices, equipped with the standard complexification embedding $\iota : \calH_m(\HH) \hookrightarrow \calH_{2m}(\C)$ under which every eigenvalue of $X \in \calH_m(\HH)$ appears in $\iota(X)$ with even (Kramers) multiplicity. For a monic degree-$d$ polynomial $p(x) = \prod_{i=1}^d (x - \lambda_i)$, we write its elementary symmetric expansion and normalized coefficients as
+\begin{equation}
+\label{eq:ek-norm}
+  p(x) \;=\; \sum_{k=0}^d (-1)^k e_k(p)\,x^{d-k}
+  \;=\; \sum_{k=0}^d (-1)^k \binom{d}{k} \tilde{e}_k(p)\,x^{d-k},
+  \qquad \tilde{e}_k(p) := \frac{e_k(p)}{\binom{d}{k}}.
+\end{equation}
+For $A \in \calH_d(\C)$ with eigenvalues $\lambda = (\lambda_1, \dots, \lambda_d)$, let $p_A(x) := \det(xI_d - A)$ and write $p_r(\lambda) := \sum_{i=1}^d \lambda_i^r$ for power sums.
+
+\begin{definition}[Finite Free Convolutions and Symmetrization \cite{MarcusSpielmanSrivastava2022}]
+\label{def:mss}
+For monic degree-$d$ polynomials $p, q$, the \emph{additive} and \emph{multiplicative} finite free convolutions $p \boxplusd q$ and $p \boxtimesd q$ are defined coefficientwise by
+\begin{equation}
+\label{eq:mss-def}
+  e_k(p \boxplusd q) \;:=\; \sum_{r=0}^k \frac{(d-r)!(d-k+r)!}{d!(d-k)!}\,e_r(p)\,e_{k-r}(q),
+  \qquad
+  \tilde{e}_k(p \boxtimesd q) \;:=\; \tilde{e}_k(p)\,\tilde{e}_k(q).
+\end{equation}
+The \emph{finite free symmetrization} of $p_A$ is
+\begin{equation}
+\label{eq:sym-def}
+  \Sym(p_A)(x) \;:=\; (p_A \boxplusd p_{-A})(x)
+  \;=\; \E_{U \sim U(d)}\det\!\bigl(xI_d - (A - UAU^*)\bigr).
+\end{equation}
+\end{definition}
+
+By \cite[Theorem~1.3]{MarcusSpielmanSrivastava2022}, if $p_A$ is real-rooted then $\Sym(p_A)$ is real-rooted, even/odd (all odd coefficients $e_{2j+1}(\Sym(p_A)) = 0$), and translation-invariant ($\Sym(p_{A+tI_d}) = \Sym(p_A)$ for all $t \in \R$). Since $\Sym(p_A)(x) = x^{d-2m}\prod_{k=1}^m (x^2 - \alpha_k^2)$ with $m = \lfloor d/2 \rfloor$ and $\alpha_k \ge 0$, its even elementary symmetric coefficients satisfy
+\begin{equation}
+\label{eq:sym-sign}
+  e_{2j}\bigl(\Sym(p_A)\bigr) \;=\; (-1)^j \sum_{1 \le i_1 < \dots < i_j \le m} \alpha_{i_1}^2 \cdots \alpha_{i_j}^2,
+\end{equation}
+so $(-1)^j e_{2j}(\Sym(p_A)) \ge 0$ for all $A \in \calH_d(\C)$, and hence the product $e_{2j}(\Sym(p_A))\,e_{2j}(\Sym(p_B))$ is always non-negative.
+
+\begin{definition}[$S_d$-Bi-Invariant Commutator Polynomial]
+\label{def:sd-biinv}
+A Borel probability measure $\mu$ on $U(d)$ is \emph{$S_d$-bi-invariant} if $P_1 U P_2 \stackrel{d}{=} U$ under $\mu$ for all permutation matrices $P_1, P_2 \in S_d$. For $A = \diag(\lambda_1, \dots, \lambda_d)$ and $B = \diag(\nu_1, \dots, \nu_d)$, we define
+\begin{equation}
+\label{eq:comm-mu}
+  (p_A \boxminus_d^\mu p_B)(x) \;:=\; \E_{U \sim \mu}\det\!\bigl(xI_d - i[A, U B U^*]\bigr).
+\end{equation}
+\end{definition}
+
+Note that $S_d$-bi-invariance includes Haar measure on $U(d)$, Haar measure on $O(d)$, Haar measure on signed permutation groups, and every discrete random permutation ensemble $P_1 V P_2$ generated by any fixed unitary or orthogonal matrix $V$ (such as the Walsh--Hadamard matrix $H_d$). In particular, we do \emph{not} assume conjugation invariance $U \mapsto \bar{U}$ in Theorem~\ref{thm:rank1}: odd-degree vanishing emerges automatically from shift invariance and degree bounds.
+
+\section{Universal \texorpdfstring{$S_d$}{Sd}-Bi-Invariant Rank-\texorpdfstring{$1$}{1} Factorization}
+\label{sec:rank1}
+
+Let $V_{d,k}^{\le 2}$ denote the real vector space of symmetric homogeneous polynomials of total degree $k$ in $\lambda = (\lambda_1, \dots, \lambda_d)$ whose degree in \emph{each individual variable} $\lambda_i$ is at most $2$. Let
+\[
+  D_\lambda \;:=\; \sum_{i=1}^d \frac{\partial}{\partial \lambda_i}
+\]
+denote the infinitesimal translation (shift) derivation.
+
+\begin{lemma}[Individual Degree-$\le 2$ Bound for Commutator Determinants]
+\label{lem:deg2}
+For any fixed Hermitian matrix $M \in \calH_d(\C)$ and diagonal $A = \diag(\lambda_1, \dots, \lambda_d)$, every coefficient $[x^{d-k}]\det(xI_d - i[A, M])$ is a homogeneous polynomial of total degree $k$ in $(\lambda_1, \dots, \lambda_d)$ whose degree in each individual variable $\lambda_p$ is at most $2$, and which is annihilated by $D_\lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $C(\lambda) := i[A, M]$, whose $(p,q)$ entry is $C_{pq}(\lambda) = i(\lambda_p - \lambda_q) M_{pq}$. In particular, the diagonal entries vanish ($C_{pp}(\lambda) = 0$), so the matrix $xI_d - C(\lambda)$ has entry $x$ at $(p,p)$, while a given variable $\lambda_p$ appears \emph{only} in row $p$ (off-diagonal entries $q \neq p$) and column $p$ (off-diagonal entries $q \neq p$), and linearly in each such entry. In the Leibniz expansion
+\[
+  \det(xI_d - C(\lambda)) \;=\; \sum_{\pi \in S_d} \operatorname{sgn}(\pi) \prod_{r=1}^d \bigl(x\delta_{r,\pi(r)} - C_{r,\pi(r)}(\lambda)\bigr),
+\]
+each summand selects exactly one entry from row $p$ and one entry from column $p$, contributing degree at most $2$ in $\lambda_p$. Homogeneity of degree $k$ in $\lambda$ for $[x^{d-k}]$ follows from $C(t\lambda) = t C(\lambda)$, and $D_\lambda$-annihilation follows from $C(\lambda + t\mathbf{1}) = C(\lambda)$ because $[A + tI_d, M] = [A, M]$.
+\end{proof}
+
+\begin{lemma}[Bidiagonal Rank--Nullity on $V_{d,k}^{\le 2}$]
+\label{lem:bidiag}
+For every $d \ge 2$ and every $k \in \{1, \dots, d\}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item The set $\mathcal{B}_{d,k} := \{b_{k,r}(\lambda) := e_r(\lambda)\,e_{k-r}(\lambda) : 0 \le r \le \lfloor k/2 \rfloor\}$ is a basis of $V_{d,k}^{\le 2}$, so $\dim V_{d,k}^{\le 2} = \lfloor k/2 \rfloor + 1$.
+  \item The shift derivation $D_\lambda : V_{d,k}^{\le 2} \to V_{d,k-1}^{\le 2}$ acts on $\mathcal{B}_{d,k}$ by
+  \begin{equation}
+  \label{eq:D-action}
+    D_\lambda\bigl(e_r e_{k-r}\bigr)
+    \;=\; (d - r + 1)\,e_{r-1} e_{k-r} \;+\; (d - k + r + 1)\,e_r e_{k-r-1},
+  \end{equation}
+  with $e_{-1} := 0$. Its matrix in the bases $\mathcal{B}_{d,k}$ and $\mathcal{B}_{d,k-1}$ is upper bidiagonal with strictly positive main-diagonal entries $d - k + r + 1 \ge 1$.
+  \item Consequently,
+  \begin{equation}
+  \label{eq:kernel-dim}
+    \dim \ker\!\bigl(D_\lambda\big|_{V_{d,k}^{\le 2}}\bigr) \;=\;
+    \begin{cases}
+      0 & \text{if } k \text{ is odd},\\
+      1 & \text{if } k \text{ is even}.
+    \end{cases}
+  \end{equation}
+  For $k = 2j$ ($1 \le j \le \lfloor d/2 \rfloor$), the unique one-dimensional kernel is spanned by $e_{2j}(\Sym(p_A))$, which evaluates on a rank-$j$ orthogonal projection $P_j$ ($\lambda = (1^j, 0^{d-j})$) to
+  \begin{equation}
+  \label{eq:sym-proj-val}
+    e_{2j}\!\bigl(\Sym(p_{P_j})\bigr) \;=\; (-1)^j \frac{((d-j)!)^2}{d!\,(d-2j)!} \;\neq\; 0.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every symmetric homogeneous polynomial of degree $k$ with individual degree $\le 2$ is a unique linear combination of the monomial symmetric polynomials $m_{(2^s, 1^{k-2s})}(\lambda)$ for $0 \le s \le \lfloor k/2 \rfloor$ (valid since $k - s \le k \le d$). Each $b_{k,r} = e_r e_{k-r}$ lies in $V_{d,k}^{\le 2}$ because each $e_m$ is multilinear. Expanding $e_r e_{k-r}$ in the monomial basis, the coefficient of $m_{(2^s, 1^{k-2s})}$ counts choices of $r - s$ variables among the $k - 2s$ degree-$1$ variables to place into $e_r$ (the $s$ squared variables must appear in both $e_r$ and $e_{k-r}$), which equals $\binom{k-2s}{r-s}$. For $0 \le s, r \le \lfloor k/2 \rfloor$, this coefficient vanishes for $s > r$ and equals $\binom{k-2r}{0} = 1$ on the diagonal $s = r$. Thus the change-of-basis matrix is unitriangular, proving $\mathcal{B}_{d,k}$ is a basis of $V_{d,k}^{\le 2}$.
+
+(b) Applying the elementary identity $D_\lambda e_m = (d - m + 1) e_{m-1}$ and the Leibniz rule gives \eqref{eq:D-action}. Note that $b_{k-1, s} = b_{k-1, k-1-s}$ by commutativity, so in $\mathcal{B}_{d,k-1}$ the term $e_{r-1} e_{k-r}$ sits at index $s_1 = \min(r-1, k-r)$ and $e_r e_{k-r-1}$ sits at index $s_2 = \min(r, k-1-r)$.
+\begin{itemize}[leftmargin=1.8em]
+  \item When $k = 2j + 1$ is odd ($2j + 1 \le d$), domain and codomain both have dimension $j + 1$. For every $0 \le r \le j$, $s_2 = r$ and $s_1 = r - 1$ (for $r \ge 1$). Thus the matrix is square $(j+1)\times(j+1)$ upper bidiagonal with diagonal pivots $d - (2j+1) + r + 1 = d - 2j + r \ge 1 > 0$, hence invertible ($\dim\ker = 0$).
+  \item When $k = 2j$ is even ($2j \le d$), the domain has dimension $j + 1$ and the codomain has dimension $j$. For $0 \le r \le j - 1$, $s_2 = r$ and $s_1 = r - 1$ (for $r \ge 1$), while at $r = j$ both terms land at $s = j - 1$. Hence the leftmost $j \times j$ submatrix is upper bidiagonal with strictly positive diagonal pivots $d - 2j + r + 1 \ge 1 > 0$, so $\rank(D_\lambda) = j$ and $\dim\ker(D_\lambda) = (j+1) - j = 1$.
+\end{itemize}
+
+(c) By Definition~\ref{def:mss},
+\[
+  e_{2j}\bigl(\Sym(p_A)\bigr)
+  \;=\; \sum_{r=0}^{2j} (-1)^r \frac{(d-r)!(d-2j+r)!}{d!(d-2j)!}\, e_r(\lambda)\,e_{2j-r}(\lambda)
+\]
+belongs to $V_{d,2j}^{\le 2}$ and lies in $\ker(D_\lambda)$ by translation invariance of $\Sym(p_A)$ (or direct telescoping of \eqref{eq:D-action}, formalized in Lean Theorem~\texttt{sym\_generator\_bidiagonal\_cancel}). Evaluating on $P_j$ ($\lambda = (1^j, 0^{d-j})$), we have $e_m(P_j) = \binom{j}{m}$ for $0 \le m \le j$ and $0$ for $m > j$. Hence $e_r(P_j) e_{2j-r}(P_j) \neq 0$ forces $r \le j$ and $2j - r \le j$, leaving \emph{only} the single term $r = j$ and yielding \eqref{eq:sym-proj-val}. Since $e_{2j}(\Sym(p_{P_j})) \neq 0$, $e_{2j}(\Sym(p_A))$ spans the one-dimensional kernel $\ker(D_\lambda|_{V_{d,2j}^{\le 2}})$.
+\end{proof}
+
+\begin{theorem}[Universal $S_d$-Bi-Invariant Rank-$1$ Factorization]
+\label{thm:rank1}
+Let $d \ge 2$ and let $\mu$ be \emph{any} $S_d$-bi-invariant probability measure on $U(d)$. Then for all diagonal $A = \diag(\lambda)$ and $B = \diag(\nu)$ in $\Sym_d(\R)$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Every odd coefficient $[x^{d-(2j+1)}](p_A \boxminus_d^\mu p_B)(x)$ vanishes identically.
+  \item Writing $(p_A \boxminus_d^\mu p_B)(x) = x^d + \sum_{j=1}^{\lfloor d/2 \rfloor} (-1)^j c_{2j}^\mu(A,B)\,x^{d-2j}$, there exist universal scalar constants $\gamma_{d,j}^\mu \in \R$ (depending only on $\mu, d, j$) such that
+  \begin{equation}
+  \label{eq:rank1-factor}
+    c_{2j}^\mu(A, B) \;=\; \gamma_{d,j}^\mu \, e_{2j}\!\bigl(\Sym(p_A)\bigr)\, e_{2j}\!\bigl(\Sym(p_B)\bigr)
+    \qquad (1 \le j \le \lfloor d/2 \rfloor).
+  \end{equation}
+  \item Equivalently, defining the monic kernel polynomial
+  \begin{equation}
+  \label{eq:kernel-poly}
+    z_d^\mu(x) \;:=\; x^d + \sum_{j=1}^{\lfloor d/2 \rfloor} (-1)^j \binom{d}{2j}^2 \gamma_{d,j}^\mu\, x^{d-2j},
+  \end{equation}
+  the commutator polynomial admits the exact triple multiplicative finite free factorization
+  \begin{equation}
+  \label{eq:triple-box}
+    p_A \boxminus_d^\mu p_B \;=\; \Sym(p_A) \boxtimesd \Sym(p_B) \boxtimesd z_d^\mu.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $k \in \{1, \dots, d\}$ and let $F_k(\lambda, \nu) := [x^{d-k}]\,\E_{U \sim \mu}\det(xI_d - i[A, UBU^*])$. Because $\mu$ is $S_d$-bi-invariant, $P_1 A P_1^T$ and $P_2 B P_2^T$ leave the expectation unchanged for all $P_1, P_2 \in S_d$, so $F_k(\lambda, \nu)$ is symmetric in $\lambda$ and symmetric in $\nu$. By Lemma~\ref{lem:deg2} and linearity of expectation, for every fixed $\nu$, $F_k(\cdot, \nu)$ lies in $\ker(D_\lambda|_{V_{d,k}^{\le 2}})$. For odd $k$, Lemma~\ref{lem:bidiag}(c) forces $F_k(\cdot, \nu) \equiv 0$, proving (a). For even $k = 2j$, Lemma~\ref{lem:bidiag}(c) implies $F_{2j}(\lambda, \nu) = (-1)^j e_{2j}(\Sym(p_A))\, g_{2j}(\nu)$ for a unique polynomial $g_{2j}(\nu)$. Since $\det(xI_d - i[A, UBU^*]) = \det(xI_d - i[U^* A U, B])$ and $U \mapsto U^*$ preserves $S_d$-bi-invariance (exchanging left and right permutations), the same argument in $\nu$ shows $g_{2j} \in \ker(D_\nu|_{V_{d,2j}^{\le 2}})$, so $g_{2j}(\nu) = \gamma_{d,j}^\mu\, e_{2j}(\Sym(p_B))$ for a unique scalar $\gamma_{d,j}^\mu \in \R$, proving (b).
+
+For (c), by \eqref{eq:ek-norm} and \eqref{eq:mss-def}, $\tilde{e}_{2j+1}(z_d^\mu) = 0$ and $\tilde{e}_{2j}(z_d^\mu) = (-1)^j \binom{d}{2j} \gamma_{d,j}^\mu$. Thus the coefficient of $x^{d-2j}$ in $\Sym(p_A) \boxtimesd \Sym(p_B) \boxtimesd z_d^\mu$ is
+\begin{align*}
+  (-1)^{2j}\binom{d}{2j} \cdot \frac{e_{2j}(\Sym(p_A))}{\binom{d}{2j}}
+  \cdot \frac{e_{2j}(\Sym(p_B))}{\binom{d}{2j}} &\cdot (-1)^j \binom{d}{2j}\gamma_{d,j}^\mu \\
+  &\;=\; (-1)^j \gamma_{d,j}^\mu\, e_{2j}(\Sym(p_A))\, e_{2j}(\Sym(p_B)),
+\end{align*}
+matching (b) identically.
+\end{proof}
+
+\begin{remark}[Independent $d=6$ Weingarten Cross-Check]
+\label{rem:d6-wg}
+As an independent verification of Theorem~\ref{thm:rank1} and Theorem~\ref{thm:euler} below, certificate \texttt{C04} evaluates the full $4 \times 4$ symmetric bilinear form $c_6^{O(6)}(A,B)$ on the four-dimensional degree-$6$ traceless symmetric basis $\{p_2^3, p_3^2, p_4 p_2, p_6\}$ directly from the exact $11 \times 11$ hyperoctahedral $H_6$-collapsed orthogonal Weingarten matrix over $\Q$ (summing all $10{,}395$ pair partitions of $12$ elements via coset types). Every one of the $16$ entries satisfies $M_{O(6)} = \frac{5}{8} M_{U(6)}$ identically (Lean Theorem~\texttt{d6\_full\_matrix\_exact\_5\_8}), with $M_{U(6)} = \frac{1}{700} v v^T$ of exact rank $1$, where $v = (1, -\frac{19}{9}, -\frac{16}{3}, \frac{20}{3})^T = -20\,e_6(\Sym(p_\cdot))$.
+\end{remark}
+
+\section{The Universal Orthogonal--Unitary Euler-Derivative Law}
+\label{sec:euler}
+
+We now present our flagship theorem and its elementary six-line proof.
+
+\begin{theorem}[Universal Orthogonal--Unitary Euler-Derivative Law]
+\label{thm:euler}
+For every integer $d \ge 2$ and every pair of real symmetric matrices $A, B \in \Sym_d(\R)$,
+\begin{equation}
+\label{eq:euler-diff}
+  (p_A \boxminus_d^{O(d)} p_B)(x)
+  \;=\; \frac{1}{2(d+2)}\!\left((d+4) + x\frac{d}{dx}\right)\!(p_A \boxminus_d^{U(d)} p_B)(x).
+\end{equation}
+Equivalently, for every $1 \le j \le \lfloor d/2 \rfloor$,
+\begin{equation}
+\label{eq:euler-ratio}
+  c_{2j}^{O(d)}(A,B) \;=\; \frac{d + 2 - j}{d + 2}\,c_{2j}^{U(d)}(A,B),
+  \qquad
+  \frac{\gamma_{d,j}^{O(d)}}{\gamma_{d,j}^{U(d)}} \;=\; \frac{d + 2 - j}{d + 2}
+\end{equation}
+(so $c_{2j}^{O(d)}(A,B)/c_{2j}^{U(d)}(A,B) = \frac{d+2-j}{d+2}$ whenever $c_{2j}^{U(d)}(A,B) \neq 0$), with exact closed-form universal constants
+\begin{equation}
+\label{eq:gamma-closed}
+  \gamma_{d,j}^{U(d)} \;=\; \frac{j!\,(d-2j)!\,(d-j+1)}{(d+1)\,(d-j)!},
+  \qquad
+  \gamma_{d,j}^{O(d)} \;=\; \frac{j!\,(d-2j)!\,(d-j+1)(d+2-j)}{(d+1)(d+2)\,(d-j)!}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Six-Line Proof from The Book]
+Fix $d \ge 2$ and $1 \le j \le \lfloor d/2 \rfloor$.
+\begin{enumerate}[label=\textbf{Line~\arabic*.},leftmargin=4.2em]
+  \item By $O(d)$- and $U(d)$-bi-invariance of Haar measure, we may diagonalize $A, B \in \Sym_d(\R)$ without changing $p_A \boxminus_d^G p_B$. By Theorem~\ref{thm:rank1} applied to the $S_d$-bi-invariant Haar measures on $O(d)$ and $U(d)$, it suffices to compute $\gamma_{d,j}^{O(d)}$ and $\gamma_{d,j}^{U(d)}$ on one test pair $(A,B)$ with $e_{2j}(\Sym(p_A))\, e_{2j}(\Sym(p_B)) \neq 0$; we take two rank-$j$ projections $A = P_j$, $B = Q_j$ ($\lambda = \nu = (1^j, 0^{d-j})$), where \eqref{eq:sym-proj-val} gives $e_{2j}(\Sym(p_{P_j}))^2 = \frac{((d-j)!)^4}{(d!)^2 ((d-2j)!)^2} > 0$.
+  \item By Halmos's two-projection theorem \cite{Halmos1969}, for almost every $U \in G$ ($G \in \{O(d), U(d)\}$), the pair $(P_j, U Q_j U^*)$ decomposes into $j$ orthogonal $2$-planes with principal angles $\theta_1, \dots, \theta_j$ (plus a $(d-2j)$-dimensional null block); on plane $k$, $i[P_j, U Q_j U^*]$ has eigenvalues $\pm\cos\theta_k\sin\theta_k = \pm\sqrt{t_k(1-t_k)}$, where $t_k := \cos^2\theta_k \in [0,1]$ are the eigenvalues of $P_j U Q_j U^* P_j$.
+  \item Therefore $\det(xI_d - i[P_j, U Q_j U^*]) = x^{d-2j}\prod_{k=1}^j (x^2 - t_k(1-t_k))$, so the top nontrivial coefficient is simply $c_{2j}^G(P_j, Q_j) = \E_\beta\!\left[\prod_{k=1}^j t_k(1-t_k)\right]$, where $(t_1, \dots, t_j)$ follows the classical Jacobi MANOVA ensemble \cite{Forrester2010} with Dyson index $\beta \in \{1, 2\}$ and parameters $\alpha = \frac{\beta}{2}$, $\gamma = \frac{\beta}{2}(d-2j+1)$, $c = \frac{\beta}{2}$.
+  \item By Selberg's integral \cite{Selberg1944,ForresterWarnaar2008},
+  \begin{equation}
+  \label{eq:selberg-master}
+    \E_\beta\!\left[\prod_{k=1}^j t_k(1-t_k)\right]
+    \;=\; \frac{S_j(\alpha+1,\gamma+1,c)}{S_j(\alpha,\gamma,c)}
+    \;=\; \prod_{k=0}^{j-1} \frac{(k+1)(d-2j+k+1)}{(d-j+k+1)\bigl(d-j+k+1+\frac{2}{\beta}\bigr)}.
+  \end{equation}
+  \item Setting $\beta = 2$ ($\frac{2}{\beta} = 1$) gives $c_{2j}^{U(d)}(P_j,Q_j) = \frac{j!\,((d-j)!)^2\,(d-j+1)!}{(d-2j)!\,d!\,(d+1)!}$, and dividing by $e_{2j}(\Sym(p_{P_j}))^2$ yields $\gamma_{d,j}^{U(d)}$ in \eqref{eq:gamma-closed}; dividing \eqref{eq:selberg-master} at $\beta = 1$ ($\frac{2}{\beta} = 2$) by $\beta = 2$ ($\frac{2}{\beta} = 1$) telescopes immediately:
+  \[
+    \frac{\gamma_{d,j}^{O(d)}}{\gamma_{d,j}^{U(d)}}
+    \;=\; \prod_{k=0}^{j-1} \frac{d - j + k + 2}{d - j + k + 3}
+    \;=\; \frac{d + 2 - j}{d + 2}.
+  \]
+  \item Finally, on every monomial $x^{d-2j}$ ($0 \le j \le \lfloor d/2 \rfloor$), the Euler operator $\frac{1}{2(d+2)}((d+4) + x\frac{d}{dx})$ acts by multiplication by $\frac{(d+4) + (d-2j)}{2(d+2)} = \frac{d+2-j}{d+2}$ (including $j = 0$, where the factor is $1$), establishing \eqref{eq:euler-diff}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_euler_law_and_interlacing.pdf}
+\caption{\textbf{(a)} The universal Dyson $\beta$-multiplier spectrum $c_{2j}^{(\beta)}/c_{2j}^{U}$ across $j = 1, \dots, 6$ at $d = m = 12$: orthogonal $O(d)$ ($\beta=1$) exhibits exact linear Euler contraction $\frac{d+2-j}{d+2} < 1$, unitary $U(d)$ ($\beta=2$) sits at unity, and Kramers-reduced $\mathrm{Sp}(m)$ ($\beta=4$) exhibits super-unitary expansion $\prod_{k<j}\frac{2(m+1-k)}{2(m-k)+1} > 1$. \textbf{(b)} Strict Rolle interlacing $0 < y_1^O < y_1^U < \cdots < y_m^O < y_m^U$ of the squared roots of the hypergeometric kernels $z_d^O$ and $z_d^U$ across $d = 4, 6, 8, 10, 12$.}
+\label{fig:euler-interlacing}
+\end{figure}
+
+\begin{corollary}[Universal Real-Rootedness Transfer $U(d) \implies O(d)$ and Strict Interlacing]
+\label{cor:interlacing}
+Let $d \ge 2$, $m = \lfloor d/2 \rfloor$, $\epsilon = d - 2m \in \{0, 1\}$, and $A, B \in \Sym_d(\R)$. Write $(p_A \boxminus_d^G p_B)(x) = x^\epsilon r_G(x^2)$ for $G \in \{U(d), O(d)\}$. Then
+\begin{equation}
+\label{eq:rolle-reduced}
+  r_O(y) \;=\; \frac{1}{d+2}\,y^{-\alpha}\,\frac{d}{dy}\!\bigl(y^{\alpha+1} r_U(y)\bigr),
+  \qquad \alpha := \frac{d + 2 + \epsilon}{2} = \Bigl\lceil\frac{d}{2}\Bigr\rceil + 1 \;\ge\; 2.
+\end{equation}
+Consequently, whenever $p_A \boxminus_d^{U(d)} p_B$ is real-rooted with squared roots $0 \le y_1^U \le \cdots \le y_m^U$, the orthogonal commutator $p_A \boxminus_d^{O(d)} p_B$ is \emph{automatically real-rooted}, with squared roots $0 \le y_1^O \le \cdots \le y_m^O$ interlacing and contracting toward zero:
+\[
+  0 \;\le\; y_1^O \;\le\; y_1^U \;\le\; y_2^O \;\le\; y_2^U \;\le\; \cdots \;\le\; y_m^O \;\le\; y_m^U.
+\]
+If $r_U$ has $m$ simple strictly positive roots $0 < y_1^U < \cdots < y_m^U$, then every inequality is strict: $0 < y_1^O < y_1^U < \cdots < y_m^O < y_m^U$.
+\end{corollary}
+
+\begin{proof}
+Applying $(d+4) + x\frac{d}{dx}$ to $x^\epsilon r_U(x^2)$ gives $x^\epsilon\bigl((d+4+\epsilon)r_U(y) + 2 y r_U'(y)\bigr)\big|_{y=x^2}$. Dividing by $2(d+2)$ yields \eqref{eq:rolle-reduced} with $\alpha + 1 = \frac{d+4+\epsilon}{2} = \lceil d/2 \rceil + 2 \ge 3$. If $0 < y_1^U < \cdots < y_m^U$ are simple roots of $r_U$, the smooth function $f(y) := y^{\alpha+1} r_U(y)$ vanishes at $0, y_1^U, \dots, y_m^U$. By Rolle's theorem, $f'(y)$—and hence $r_O(y)$—has at least one root in each of the $m$ open intervals $(0, y_1^U), (y_1^U, y_2^U), \dots, (y_{m-1}^U, y_m^U)$. Since $\deg r_O = m$, these account for all $m$ roots of $r_O$, proving strict interlacing. The non-strict case follows immediately by continuity of polynomial roots under an arbitrarily small perturbation splitting repeated roots of $r_U$ in $(0, \infty)$ (or equivalently via Borcea--Br\"and\'en differential preservation \cite{BorceaBranden2009}).
+\end{proof}
+
+\begin{proposition}[Exact ${}_4F_3$ Hypergeometric Kernels and Sturm Certification]
+\label{prop:4F3}
+For every $d \ge 2$, the universal unitary and orthogonal commutator kernel polynomials $z_d^U, z_d^O$ of \eqref{eq:kernel-poly} have exact terminating hypergeometric representations
+\begin{align}
+\label{eq:4F3-kernels}
+  z_d^U(x) &\;=\; x^d \, {}_4F_3\!\left(\begin{matrix} -\frac{d}{2},\; -\frac{d-1}{2},\; -d,\; -d \\[2pt] \frac{1}{2},\; \frac{1}{2},\; -d-1 \end{matrix};\; \frac{1}{4x^2}\right), \\
+  z_d^O(x) &\;=\; x^d \, {}_4F_3\!\left(\begin{matrix} -\frac{d}{2},\; -\frac{d-1}{2},\; -d,\; -d \\[2pt] \frac{1}{2},\; \frac{1}{2},\; -d-2 \end{matrix};\; \frac{1}{4x^2}\right). \nonumber
+\end{align}
+Moreover, exact-$\Q$ Sturm chains (\texttt{C10}) certify that $z_d^U$ and $z_d^O$ each have $\lfloor d/2 \rfloor$ simple strictly positive squared roots—interlacing as in Corollary~\ref{cor:interlacing}—for all $d \in \{2, 3, \dots, 14\}$ (see Figure~\ref{fig:euler-interlacing}(b)).
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:kernel-poly} and \eqref{eq:gamma-closed}, the $j$-th unsigned coefficient of $z_d^U(x)$ is
+\[
+  a_U(j) \;=\; \binom{d}{2j}^2 \gamma_{d,j}^{U(d)}
+  \;=\; \frac{(d!)^2\,j!\,(d-j+1)}{((2j)!)^2\,(d-2j)!\,(d-j)!\,(d+1)}.
+\]
+The consecutive term ratio is
+\[
+  -\frac{a_U(j+1)}{a_U(j)}
+  \;=\; -\frac{(d-2j)(d-2j-1)(d-j)^2}{4(j+1)(2j+1)^2(d-j+1)}
+  \;=\; \frac{\bigl(-\frac{d}{2}+j\bigr)\bigl(-\frac{d-1}{2}+j\bigr)(-d+j)^2}{\bigl(\frac{1}{2}+j\bigr)^2(-d-1+j)\,(j+1)}\cdot \frac{1}{4},
+\]
+yielding the ${}_4F_3$ formula for $z_d^U$. Multiplying by $\frac{d+2-j}{d+2}$ replaces the ratio factor $\frac{1}{d-j+1}$ by $\frac{d-j+1}{d-j+2}\cdot\frac{1}{d-j+1} = \frac{1}{d-j+2}$, shifting the single lower parameter $-d-1$ to $-d-2$ (Lean Theorem~\texttt{z\_kernel\_hypergeometric\_shift}).
+\end{proof}
+
+\begin{proposition}[Weyl--Koike--Terada Representation Dimension Ratio]
+\label{prop:weyl-ratio}
+For every $j \ge 1$ and $d \ge 2j$, let $\dim_{U(d)}(2^j, 1^{d-2j})$ denote the Weyl dimension of the two-column irreducible $U(d)$-module indexed by $(2^j, 1^{d-2j})$ and let $\dim_{O(d)}(2^j)$ denote the Koike--Terada dimension \cite{KoikeTerada1987} of the traceless harmonic $O(d)$-module indexed by $(2^j)$ (e.g., Riemann versus Weyl conformal curvature tensors at $j = 2$). Then
+\begin{equation}
+\label{eq:weyl-ratio}
+  \frac{\dim_{U(d)}(2^j, 1^{d-2j})}{\dim_{O(d)}(2^j)} \;=\; (j + 1)\,\frac{d + 2 - j}{d + 2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the hook-content formula, $\dim_{U(d)}(2^j, 1^{d-2j}) = \frac{d!\,(d+1)!\,(d-2j+1)}{(j!)^2\,((d-j+1)!)^2}$. By the Koike--Terada determinantal formula \cite{KoikeTerada1987} for two-column orthogonal modules, setting $e_k := \binom{d}{k}$ (with $e_k = 0$ for $k < 0$),
+\[
+  \dim_{O(d)}(2^j) \;=\; e_j(e_j + e_{j-2}) - (e_{j+1} + e_{j-1})e_{j-1}.
+\]
+Factoring out $\binom{d}{j}^2$ and simplifying the rational prefactor in $d$ and $j$ yields
+\[
+  \dim_{O(d)}(2^j) \;=\; \frac{(d+2)\,d!\,(d+1)!\,(d-2j+1)}{(j+1)(d+2-j)\,(j!)^2\,((d-j+1)!)^2},
+\]
+whose quotient into $\dim_{U(d)}(2^j, 1^{d-2j})$ gives \eqref{eq:weyl-ratio} identically (verified algebraically for all $d$ at $j = 1, \dots, 6$ in Lean Theorems~\texttt{weyl\_ratio\_j1}--\texttt{weyl\_ratio\_j6} and across $j = 1..8, d = 2j..20$ in \texttt{C08}).
+\end{proof}
+
+\begin{proposition}[Intrinsic Specificity to Commutators: Anticommutator Breakdown]
+\label{prop:anticomm}
+The Euler-derivative ratio $\frac{d+2-j}{d+2}$ does \emph{not} hold for random anticommutators $\{A, UBU^*\} = A UBU^* + UBU^* A$. At $d = 4$, for traceless $A, B \in \Sym_4(\R)$, the $p_2(A)p_2(B)$ coefficient of $e_2(\{A, UBU^*\})$ equals $-\frac{1}{10}$ under $U(4)$ and $-\frac{1}{18}$ under $O(4)$, giving ratio $\frac{5}{9} \neq \frac{5}{6}$ (\texttt{C15}).
+\end{proposition}
+
+\begin{remark}
+Conceptually, Proposition~\ref{prop:anticomm} explains \emph{why} Theorem~\ref{thm:euler} holds: anticommutators fail shift invariance ($\{A+tI, B\} = \{A,B\} + 2tB$) and thus escape the one-dimensional kernel $\ker(D_\lambda|_{V_{d,2j}^{\le 2}})$ that forces Theorem~\ref{thm:rank1}. As an additional check of Theorem~\ref{thm:euler} beyond top-degree projections, certificate \texttt{C06} computes the full expected characteristic polynomial $\E_G[\prod_{k=1}^r (x^2 - t_k(1-t_k))]$ for \emph{all} projection pairs $(r, s)$ with $2 \le r \le s$, $r + s \le d$ across $d = 4, \dots, 10$ via Andr\'eief determinants ($\beta=2$) and de Bruijn Pfaffians \cite{deBruijn1955} ($\beta=1$), confirming $c_{2j}^{O(d)} / c_{2j}^{U(d)} = \frac{d+2-j}{d+2}$ across all $130$ coefficients.
+\end{remark}
+
+\section{Sharp Degree-\texorpdfstring{$4/5$}{4/5} Discriminant Floors and the \texorpdfstring{$S_4$}{S4} Threshold \texorpdfstring{$9$}{9}}
+\label{sec:d45}
+
+For $d \in \{4, 5\}$, we have $m = \lfloor d/2 \rfloor = 2$, so $(p_A \boxminus_d^\mu p_B)(x) = x^{d-4}(x^4 - c_2^\mu x^2 + c_4^\mu)$ is real-rooted if and only if $c_2^\mu \ge 0$, $c_4^\mu \ge 0$, and the quadratic discriminant $\Delta^\mu(A,B) := (c_2^\mu)^2 - 4 c_4^\mu$ is non-negative.
+
+\begin{lemma}[Sharp Spectral Envelopes for $e_4(\Sym(p_A)) / e_2(\Sym(p_A))^2$ in $d = 4, 5$]
+\label{lem:e4-envelope}
+Let $A \in \calH_d(\C)$ be non-scalar, with centered eigenvalues $u_i := \lambda_i - \frac{1}{d}\Tr(A)$ ($\sum_{i=1}^d u_i = 0$, $p_2(u) > 0$), and define $u_A := e_4(\Sym(p_A)) / e_2(\Sym(p_A))^2$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item For $d = 4$, $e_2(\Sym(p_A)) = -p_2(u)$, $e_4(\Sym(p_A)) = \frac{7 p_2(u)^2 - 12 p_4(u)}{24}$, and
+  \[
+    0 \;\le\; u_A \;\le\; \frac{1}{6},
+  \]
+  with $u_A = \frac{1}{6}$ attained if and only if $u \propto (1, 1, -1, -1)$ (balanced rank-$2$ projection), and $u_A = 0$ attained at $u \propto (3, -1, -1, -1)$ (rank-$1$ projection).
+  \item For $d = 5$, $e_2(\Sym(p_A)) = -p_2(u)$, $e_4(\Sym(p_A)) = \frac{13 p_2(u)^2 - 20 p_4(u)}{40}$, and
+  \[
+    0 \;\le\; u_A \;\le\; \frac{5}{24},
+  \]
+  with $u_A = \frac{5}{24}$ attained if and only if $u \propto (2, 2, 2, -3, -3)$ (balanced rank-$2$ or rank-$3$ projection), and $u_A = 0$ attained at $u \propto (4, -1, -1, -1, -1)$ (rank-$1$ projection).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In both dimensions, $u_A \ge 0$ holds immediately by \eqref{eq:sym-sign} because $\Sym(p_A) = p_A \boxplusd p_{-A}$ is real-rooted, and $u_A = 0$ is achieved on any rank-$1$ projection since $\rank(A - UAU^*) \le 2$ implies $e_4(\Sym(p_A)) = 0$. Expanding \eqref{eq:mss-def} with $e_1(u) = 0$, $e_2(u) = -\frac{1}{2}p_2(u)$, and $e_4(u) = \frac{p_2(u)^2 - 2 p_4(u)}{8}$ gives the stated expressions for $e_4(\Sym(p_A))$.
+
+For $d = 4$, Cauchy--Schwarz yields $p_4(u) = \sum_{i=1}^4 u_i^4 \ge \frac{1}{4}p_2(u)^2$, with equality iff $|u_1|=\cdots=|u_4|$, i.e.\ $u \propto (1,1,-1,-1)$ since $\sum u_i = 0$. Substituting $p_4/p_2^2 \ge \frac{1}{4}$ gives $u_A = \frac{7 - 12 p_4/p_2^2}{24} \le \frac{7-3}{24} = \frac{1}{6}$.
+
+For $d = 5$, we minimize $p_4(u)$ on the compact sphere $\{u \in \R^5 : \sum_{i=1}^5 u_i = 0,\; \sum_{i=1}^5 u_i^2 = 1\}$. At a global minimizer $u^*$, Lagrange multipliers yield $4 (u_i^*)^3 - 2\mu_2 u_i^* - \mu_1 = 0$ for all $i$. This depressed cubic has at most $3$ distinct real roots $\alpha < \beta < \gamma$, whose sum is $\alpha + \beta + \gamma = 0$ (hence $\alpha < 0 < \gamma$). A single distinct root is impossible since $\sum u_i^* = 0$ and $\sum (u_i^*)^2 = 1$.
+\begin{itemize}[leftmargin=1.8em]
+  \item If three distinct roots occur with positive multiplicities $(m_1, m_2, m_3)$ ($m_1+m_2+m_3=5$), subtracting $\min(m_i)(\alpha+\beta+\gamma) = 0$ from $m_1\alpha + m_2\beta + m_3\gamma = 0$ yields: for $(2,1,2)$, $\alpha+\gamma = 0 \implies \beta = 0 \implies u^* \propto (1,1,0,-1,-1)$ with $p_4/p_2^2 = \frac{1}{4}$; for $(1,3,1)$, $2\beta = 0 \implies u^* \propto (1,0,0,0,-1)$ with $p_4/p_2^2 = \frac{1}{2}$; for $(2,2,1)$, $\alpha+\beta=0 \implies \gamma=0$; for $(1,2,2)$, $\beta+\gamma=0 \implies \alpha=0$; and for $(3,1,1)$ or $(1,1,3)$, $2\alpha = 0$ or $2\gamma=0$—each contradicting $\alpha < 0 < \gamma$.
+  \item If two distinct roots occur with multiplicities $(m_1, m_2)$, the only possibilities are $(4,1)$ ($u^* \propto (4,-1,-1,-1,-1)$, $p_4/p_2^2 = \frac{13}{20}$) and $(3,2)$ ($u^* \propto (2,2,2,-3,-3)$, $p_4/p_2^2 = \frac{7}{30}$).
+\end{itemize}
+Since $\frac{7}{30} < \frac{1}{4} < \frac{1}{2} < \frac{13}{20}$, we obtain $p_4(u)/p_2(u)^2 \ge \frac{7}{30}$ with unique equality up to scaling and sign at $(2,2,2,-3,-3)$. Substituting into $u_A = \frac{13 - 20 p_4/p_2^2}{40}$ yields $u_A \le \frac{13 - 14/3}{40} = \frac{5}{24}$.
+\end{proof}
+
+\begin{theorem}[Sharp Degree-$4/5$ Discriminant Floors and Universal $S_4$ Real-Rootedness Wall]
+\label{thm:d45-floors}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Universal $S_4$ and $S_5$ criteria:} Let $\mu$ be any $S_d$-bi-invariant probability measure on $U(d)$ with $\gamma_{d,1}^\mu > 0$ and $\gamma_{d,2}^\mu \ge 0$. Then $p_A \boxminus_d^\mu p_B$ is real-rooted for \emph{all} $A, B \in \Sym_d(\R)$ if and only if
+  \begin{equation}
+  \label{eq:s45-wall}
+    \frac{\gamma_{4,2}^\mu}{(\gamma_{4,1}^\mu)^2} \;\le\; 9 \quad (d = 4),
+    \qquad\qquad
+    \frac{\gamma_{5,2}^\mu}{(\gamma_{5,1}^\mu)^2} \;\le\; \frac{144}{25} = 5.76 \quad (d = 5).
+  \end{equation}
+  \item \textbf{Sharp unconditional floors for $U(d)$ and $O(d)$:} For all non-scalar $A, B \in \calH_d(\F)$ ($\F = \C$ for $U(d)$, $\F = \R$ for $O(d)$), the normalized commutator discriminant $\Delta_{\mathrm{norm}}^G(A,B) := \frac{(c_2^G)^2 - 4 c_4^G}{p_2(u_A)^2 p_2(u_B)^2}$ satisfies the sharp strictly positive lower bounds (all attained at balanced rank-$2$ projections):
+  \begin{align}
+    \Delta_{\mathrm{norm}}^{U(4)}(A,B) &\;\ge\; \frac{1}{225}, &
+    \Delta_{\mathrm{norm}}^{O(4)}(A,B) &\;\ge\; \frac{2}{405}, \label{eq:d4-floors}\\
+    \Delta_{\mathrm{norm}}^{U(5)}(A,B) &\;\ge\; \frac{25}{5184}, &
+    \Delta_{\mathrm{norm}}^{O(5)}(A,B) &\;\ge\; \frac{275}{63504}. \label{eq:d5-floors}
+  \end{align}
+  \item \textbf{Discrete Walsh--Hadamard shattering:} For the $576$-element $S_4$-bi-invariant ensemble $\mu_{H_4} := \mathrm{Unif}\{P_1 H_4 P_2 : P_1, P_2 \in S_4\}$, where $H_4 = \frac{1}{2}\left(\begin{smallmatrix} 1&1&1&1\\ 1&-1&1&-1\\ 1&1&-1&-1\\ 1&-1&-1&1\end{smallmatrix}\right) \in O(4)$, Theorem~\ref{thm:rank1} holds with exact constants $\gamma_{4,1}^{H_4} = \frac{1}{3}$ and $\gamma_{4,2}^{H_4} = \frac{3}{2}$, violating \eqref{eq:s45-wall}:
+  \[
+    \frac{\gamma_{4,2}^{O(4)}}{(\gamma_{4,1}^{O(4)})^2} = \frac{81}{10}
+    \;<\; \frac{\gamma_{4,2}^{U(4)}}{(\gamma_{4,1}^{U(4)})^2} = \frac{135}{16}
+    \;<\; 9
+    \;<\; \frac{27}{2} = \frac{\gamma_{4,2}^{H_4}}{(\gamma_{4,1}^{H_4})^2}.
+  \]
+  On $A = B = \diag(1,1,-1,-1)$, $(p_A \boxminus_4^{H_4} p_B)(x) = x^4 - \frac{16}{3}x^2 + \frac{32}{3}$ has exact discriminant $\Delta = -\frac{128}{9} < 0$ and zero real roots (\texttt{C11}, \texttt{C12}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:rank1}, for $d \in \{4, 5\}$ and non-scalar $A, B$,
+\[
+  \Delta_{\mathrm{norm}}^\mu(A,B) \;=\; (\gamma_{d,1}^\mu)^2 - 4 \gamma_{d,2}^\mu\, u_A u_B.
+\]
+By Lemma~\ref{lem:e4-envelope}, $(u_A, u_B)$ ranges over $[0, M_d]^2$ with $M_4 = \frac{1}{6}$ and $M_5 = \frac{5}{24}$, so $\min_{A,B} \Delta_{\mathrm{norm}}^\mu(A,B) = (\gamma_{d,1}^\mu)^2 - 4 M_d^2 \gamma_{d,2}^\mu$. Requiring non-negativity gives $\gamma_{d,2}^\mu / (\gamma_{d,1}^\mu)^2 \le \frac{1}{4 M_d^2}$, which equals $9$ at $d = 4$ and $\frac{144}{25}$ at $d = 5$, proving (a). Substituting \eqref{eq:gamma-closed} gives:
+\begin{itemize}[leftmargin=1.8em]
+  \item $U(4)$: $\gamma_{4,1}^U = \frac{4}{15}$, $\gamma_{4,2}^U = \frac{3}{5}$, floor $(\frac{4}{15})^2 - \frac{1}{9}(\frac{3}{5}) = \frac{16}{225} - \frac{15}{225} = \frac{1}{225}$.
+  \item $O(4)$: $\gamma_{4,1}^O = \frac{2}{9}$, $\gamma_{4,2}^O = \frac{2}{5}$, floor $(\frac{2}{9})^2 - \frac{1}{9}(\frac{2}{5}) = \frac{20-18}{405} = \frac{2}{405}$.
+  \item $U(5)$: $\gamma_{5,1}^U = \frac{5}{24}$, $\gamma_{5,2}^U = \frac{2}{9}$, floor $(\frac{5}{24})^2 - \frac{25}{144}(\frac{2}{9}) = \frac{25}{576}(1 - \frac{8}{9}) = \frac{25}{5184}$.
+  \item $O(5)$: $\gamma_{5,1}^O = \frac{5}{28}$, $\gamma_{5,2}^O = \frac{10}{63}$, floor $(\frac{5}{28})^2 - \frac{25}{144}(\frac{10}{63}) = \frac{2025 - 1750}{63504} = \frac{275}{63504}$.
+\end{itemize}
+All four inequalities are formalized constructively in Lean Theorems~\texttt{disc\_d4\_unitary\_floor}--\texttt{disc\_d5\_orthogonal\_floor}. For (c), exact rational enumeration over all $24 \times 24 = 576$ pairs $(P_1, P_2) \in S_4 \times S_4$ on $A = B = \diag(1,1,-1,-1)$ (where $p_2 = 4$, $e_2 = -4$, $e_4 = \frac{8}{3}$) yields $c_2^{H_4} = \frac{16}{3} = \frac{1}{3}(-4)^2$ and $c_4^{H_4} = \frac{32}{3} = \frac{3}{2}(\frac{8}{3})^2$, verified across $16$ distinct spectral pairs in \texttt{C11} (and separated in Lean Theorem~\texttt{s4\_threshold\_separation}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_s4_threshold_and_discriminant_landscape.pdf}
+\caption{\textbf{(a)} The universal $S_4$-bi-invariant real-rootedness threshold $\gamma_{4,2}^\mu/(\gamma_{4,1}^\mu)^2 \le 9$ sharply separates Haar $O(4)$ ($\frac{81}{10}$) and Haar $U(4)$ ($\frac{135}{16}$) from the $576$-element discrete Walsh--Hadamard ensemble $H_4$ ($\frac{27}{2}$). \textbf{(b)} Exact normalized discriminant $\Delta/(p_2(A)^2p_2(B)^2)$ along $u_A = u_B = u \in [0, 1/6]$: $O(4)$ and $U(4)$ stay strictly above their sharp floors $+\frac{2}{405}$ and $+\frac{1}{225}$ at the balanced projection corner $u = \frac{1}{6}$, whereas $H_4$ crosses zero at $u = \frac{1}{3\sqrt{6}}$ and plunges to $-\frac{1}{18}$.}
+\label{fig:s4-wall}
+\end{figure}
+
+\section{The Dyson \texorpdfstring{$\beta$}{beta}-Trichotomy and Symplectic Kramers-Variance Shattering}
+\label{sec:dyson}
+
+We now complete Dyson's threefold way \cite{Dyson1962} by analyzing the compact symplectic group $G = \mathrm{Sp}(m)$ ($\beta = 4$) acting on quaternionic Hermitian matrices $\calH_m(\HH)$. A fundamental structural bifurcation occurs between the \emph{complexified} $2m \times 2m$ characteristic polynomial and the \emph{Kramers-reduced} degree-$m$ polynomial.
+
+\begin{theorem}[Symplectic $\mathrm{Sp}(m)$ Kramers-Variance Shattering and Unified $\beta$-Multiplier Law]
+\label{thm:dyson-sp}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Universal Kramers-variance shattering ($\forall m \ge 2$):} Let $m \ge 2$ and let $P_1, Q_1 \in \calH_m(\HH)$ be any two quaternionic rank-$1$ orthogonal projections, embedded in $\calH_{2m}(\C)$ via $\iota$. Then the expected complexified characteristic polynomial
+  \[
+    \chi_{m}^{\mathrm{Sp}(m),\C}(x) \;:=\; \E_{U \sim \mathrm{Haar}(\mathrm{Sp}(m))}\det_{\C^{2m}}\!\bigl(x I_{2m} - i[\iota(P_1), \iota(U Q_1 U^*)]\bigr)
+  \]
+  equals $x^{2m-4}(x^4 - 2\E[Y]\,x^2 + \E[Y^2])$, where $Y = t(1-t)$ with $t \sim \mathrm{Beta}(2, 2m-2)$. Its quartic factor has strictly negative discriminant
+  \begin{equation}
+  \label{eq:kramers-var}
+    \Delta_m^{\mathrm{Sp}(m),\C} \;=\; 4\bigl(\E[Y]\bigr)^2 - 4\,\E[Y^2] \;=\; -4\,\Var(Y) \;<\; 0
+  \end{equation}
+  and hence \emph{zero nonzero real roots} for every $m \ge 2$. In particular, for $m = 2$ ($d = 4$) and rescaled balanced matrices $A = 2\iota(P_1)-I_4$, $B = 2\iota(Q_1)-I_4$ ($\operatorname{spec} = (1,1,-1,-1)$),
+  \begin{equation}
+  \label{eq:sp2-witness}
+    (p_A \boxminus_4^{\mathrm{Sp}(2)} p_B)(x) \;=\; x^4 - \frac{32}{5}\,x^2 + \frac{384}{35},
+    \qquad \Delta \;=\; -\frac{512}{175} \;<\; 0.
+  \end{equation}
+  \item \textbf{Kramers-reduced $\beta = 4$ Selberg multiplier law:} For two quaternionic projections $P_r, Q_s \in \calH_m(\HH)$ of quaternionic ranks $r \le s$ with $r + s \le m$, let $(t_1, \dots, t_r) \in [0,1]^r$ be the distinct squared principal cosines of $P_r U Q_s U^* P_r$ (each occurring with Kramers multiplicity $2$ in $\C^{2m}$), and define the Kramers-reduced characteristic polynomial
+  \begin{align*}
+    \chi_{m,r,s}^{\mathrm{Sp}(m),\mathrm{red}}(x)
+    &\;:=\; \E_{U \sim \mathrm{Haar}(\mathrm{Sp}(m))}\!\left[x^{m-2r}\prod_{k=1}^r \bigl(x^2 - t_k(1-t_k)\bigr)\right] \\
+    &\;=\; x^m + \sum_{j=1}^r (-1)^j c_{2j}^{\mathrm{Sp}(m),\mathrm{red}} x^{m-2j}.
+  \end{align*}
+  At the top degree $j = r = s$ ($2j \le m$), Selberg's integral gives unconditionally for all $m \ge 2j$:
+  \begin{equation}
+  \label{eq:beta4-mult}
+    \frac{c_{2j}^{\mathrm{Sp}(m),\mathrm{red}}(P_j, Q_j)}{c_{2j}^{U(m)}(P_j, Q_j)}
+    \;=\; \prod_{k=0}^{j-1} \frac{2(m + 1 - k)}{2(m - k) + 1} \;>\; 1.
+  \end{equation}
+  Exact-$\Q$ $2r \times 2r$ de Bruijn Pfaffian evaluations (\texttt{C07}) certify that the same multiplier ratio $c_{2j}^{\mathrm{Sp}(m),\mathrm{red}}(P_r, Q_s)/c_{2j}^{U(m)}(P_r, Q_s) = \prod_{k=0}^{j-1}\frac{2(m+1-k)}{2(m-k)+1}$ holds identically across \emph{all} $52$ coefficients ($1 \le j \le r$) for all projection pairs $(m, r, s)$ with $4 \le m \le 8$, $2 \le r \le s$, $r + s \le m$.
+  \item \textbf{All-$\beta > 0$ degree-$4$ reduced positivity:} For two rank-$2$ projections in the general Dyson $\beta$-Jacobi ensemble ($m = 4, r = s = 2$), the reduced polynomial $x^4 - c_2^{(\beta)} x^2 + c_4^{(\beta)}$ has strictly positive discriminant for \emph{every} $\beta > 0$, with exact discriminant ratio
+  \begin{equation}
+  \label{eq:all-beta-d4}
+    \frac{\bigl(c_2^{(\beta)}\bigr)^2}{4\,c_4^{(\beta)}} \;=\; \frac{6\beta + 4}{6\beta + 3} \;>\; 1
+    \qquad \forall\,\beta > 0,
+  \end{equation}
+  evaluating to $\frac{10}{9}$ ($\beta=1$), $\frac{16}{15}$ ($\beta=2$), and $\frac{28}{27}$ ($\beta=4$), and approaching $1^+$ as $\beta \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In $\HH^m$, two generic quaternionic lines $P_1$ and $U Q_1 U^*$ have a single principal angle $\theta \in [0,\pi/2]$ with $t = \cos^2\theta \sim \mathrm{Beta}(2, 2m-2)$ (the $\beta = 4$, $r=s=1$ Jacobi MANOVA law \cite{Forrester2010}, since $\alpha_4 = \frac{4}{2}(1-1+1) = 2$ and $\gamma_4 = \frac{4}{2}(m-1-1+1) = 2m-2$). Because $\iota(P_1)$ and $\iota(U Q_1 U^*)$ commute with the quaternionic anti-unitary structure $J$, the nonzero eigenvalues $\pm\sqrt{t(1-t)}$ of $i[\iota(P_1), \iota(U Q_1 U^*)]$ occur with Kramers multiplicity $2$, giving
+\[
+  \det_{\C^{2m}}\!\bigl(xI_{2m} - i[\iota(P_1), \iota(UQ_1U^*)]\bigr) \;=\; x^{2m-4}(x^2 - Y)^2
+  \;=\; x^{2m-4}(x^4 - 2 Y x^2 + Y^2),
+\]
+where $Y = t(1-t)$. Taking expectations yields $x^{2m-4}(x^4 - 2\E[Y]x^2 + \E[Y^2])$, whose discriminant in $x^2$ is $4(\E[Y])^2 - 4\E[Y^2] = -4\Var(Y) < 0$ because $t \sim \mathrm{Beta}(2, 2m-2)$ has continuous positive density on $(0,1)$ (and the discrete two-point identity $(w_1 x_1 + w_2 x_2)^2 - (w_1+w_2)(w_1 x_1^2 + w_2 x_2^2) = -w_1 w_2 (x_1 - x_2)^2$ is formalized in Lean Theorem~\texttt{kramers\_variance\_two\_point\_identity}). At $m = 2$, $t \sim \mathrm{Beta}(2,2)$ gives $\E[t(1-t)] = \frac{B(3,3)}{B(2,2)} = \frac{1}{5}$ and $\E[t^2(1-t)^2] = \frac{B(4,4)}{B(2,2)} = \frac{3}{70}$. Scaling $A = 2\iota(P_1)-I_4$, $B = 2\iota(Q_1)-I_4$ multiplies $i[\iota(P_1), \iota(UQ_1U^*)]$ by $4$ (hence $Y$ by $16$), giving $c_2 = 32 \cdot \frac{1}{5} = \frac{32}{5}$, $c_4 = 256 \cdot \frac{3}{70} = \frac{384}{35}$, and $\Delta = (\frac{32}{5})^2 - 4\cdot\frac{384}{35} = -\frac{512}{175} < 0$ (Lean Theorem~\texttt{symplectic\_sp2\_shattering\_d4}, \texttt{C13}).
+
+(b) Evaluating Selberg's master formula \eqref{eq:selberg-master} at $d = m$ with $\beta = 4$ ($\frac{2}{\beta} = \frac{1}{2}$) and dividing by $\beta = 2$ ($\frac{2}{\beta} = 1$) gives
+\[
+  \frac{c_{2j}^{\mathrm{Sp}(m),\mathrm{red}}(P_j,Q_j)}{c_{2j}^{U(m)}(P_j,Q_j)}
+  \;=\; \prod_{k=0}^{j-1} \frac{m - j + k + 2}{m - j + k + \frac{3}{2}}
+  \;=\; \prod_{r=0}^{j-1} \frac{2(m + 1 - r)}{2(m - r) + 1} \;>\; 1
+\]
+(reindexing $r = j - 1 - k$). For $4 \le m \le 8$ and all $2 \le r \le s$ with $r+s \le m$, certificate \texttt{C07} computes $\chi_{m,r,s}^{\mathrm{Sp}(m),\mathrm{red}}(x)$ via exact-$\Q$ $2r \times 2r$ de Bruijn Pfaffians \cite{deBruijn1955} with skew-kernel $(j-i)\mu_{i+j-1}$ over $\mathrm{Beta}(2(s-r+1), 2(m-r-s+1))$ and verifies \eqref{eq:beta4-mult} for every coefficient $1 \le j \le r$.
+
+(c) For the general $\beta$-Jacobi ensemble at $m = 4, r = s = 2$, the parameters are $\alpha = \gamma = \frac{\beta}{2}$. Changing variables to $u_i := 2t_i - 1 \in [-1,1]$ gives $t_i(1-t_i) = \frac{1-u_i^2}{4}$ with symmetric density proportional to $W(u_1,u_2) := (1-u_1^2)^{\alpha-1}(1-u_2^2)^{\alpha-1}|u_1-u_2|^\beta$. Because $(1-u_i^2)^\alpha$ vanishes at $u_i = \pm 1$ for every $\alpha = \frac{\beta}{2} > 0$, integration by parts yields two exact Aomoto-type identities:
+\begin{align*}
+  0 &\;=\; \int_{[-1,1]^2}\!\Bigl(\partial_{u_1}\bigl[u_2(1-u_1^2)W\bigr] + \partial_{u_2}\bigl[u_1(1-u_2^2)W\bigr]\Bigr)\,du_1\,du_2 \\
+    &\;\implies\; (4\alpha + \beta)\E_\beta[u_1 u_2] + \beta = 0,\\
+  0 &\;=\; \int_{[-1,1]^2}\!\Bigl(\partial_{u_1}\bigl[u_1(1-u_1^2)W\bigr] + \partial_{u_2}\bigl[u_2(1-u_2^2)W\bigr]\Bigr)\,du_1\,du_2 \\
+    &\;\implies\; (1 + 2\alpha + \beta)\E_\beta[u_1^2 + u_2^2] = 2 + \beta - \beta\,\E_\beta[u_1 u_2],
+\end{align*}
+using $\frac{u_2(1-u_1^2)-u_1(1-u_2^2)}{u_1-u_2} = -(1+u_1u_2)$ and $\frac{u_1(1-u_1^2)-u_2(1-u_2^2)}{u_1-u_2} = 1 - u_1^2 - u_1u_2 - u_2^2$. Substituting $\alpha = \frac{\beta}{2}$ gives $\E_\beta[u_1 u_2] = -\frac{1}{3}$ (independent of $\beta$!) and $\E_\beta[u_1^2 + u_2^2] = \frac{4\beta+6}{3(2\beta+1)}$, whence
+\[
+  c_2^{(\beta)} \;=\; \E_\beta\bigl[t_1(1-t_1) + t_2(1-t_2)\bigr]
+  \;=\; \frac{2 - \E_\beta[u_1^2 + u_2^2]}{4}
+  \;=\; \frac{2\beta}{3(2\beta + 1)}.
+\]
+Dividing by $c_2^{(2)} = \frac{4}{15}$ yields $\mu_1(\beta) = \frac{c_2^{(\beta)}}{c_2^{(2)}} = \frac{5\beta}{4\beta+2}$, while \eqref{eq:selberg-master} at $d=4, j=2$ yields $\mu_2(\beta) = \frac{c_4^{(\beta)}}{c_4^{(2)}} = \frac{20\beta^2}{(4\beta+2)(3\beta+2)}$. Since the $\beta = 2$ ratio for $P_2, Q_2$ is $\frac{(c_2^{(2)})^2}{4 c_4^{(2)}} = \frac{(4/15)^2}{4(1/60)} = \frac{16}{15}$, multiplying by $\frac{\mu_1(\beta)^2}{\mu_2(\beta)} = \frac{5(3\beta+2)}{4(4\beta+2)}$ yields
+\[
+  \frac{(c_2^{(\beta)})^2}{4 c_4^{(\beta)}}
+  \;=\; \frac{16}{15} \cdot \frac{5(3\beta+2)}{4(4\beta+2)}
+  \;=\; \frac{4(3\beta+2)}{3(4\beta+2)}
+  \;=\; \frac{6\beta + 4}{6\beta + 3} \;>\; 1
+\]
+for all $\beta > 0$ (Lean Theorem~\texttt{dyson\_beta\_d4\_all\_positive}, \texttt{C14}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_dyson_trichotomy_and_kramers_shattering.pdf}
+\caption{\textbf{(a)} Complex-plane root portrait of $p_A \boxminus_4^G p_B$ for balanced $A = B = \diag(1,1,-1,-1)$ across four ensembles: $O(4)$ and $U(4)$ are strictly real-rooted (with $O(4)$ roots contracting strictly inside $U(4)$ roots), while discrete Walsh--Hadamard $H_4$ ($\Delta = -\frac{128}{9}$) and complexified $\mathrm{Sp}(2)$ ($\Delta = -\frac{512}{175}$) shatter into strictly complex conjugate quadruples. \textbf{(b)} Contrast between all-$\beta > 0$ Kramers-reduced positivity $\frac{c_2^2}{4c_4} = \frac{6\beta+4}{6\beta+3} > 1$ ($m=4,r=2$) and universal complexified $\mathrm{Sp}(m)$ Kramers-variance shattering $(\E[Y])^2/\E[Y^2] < 1$ across $m = 2, \dots, 10$.}
+\label{fig:dyson-sp}
+\end{figure}
+
+\section{Formal Verification, Reproducibility, and Open Problems}
+\label{sec:verify}
+
+To maintain complete transparency between machine-checked formal proofs, exact rational computation, and analytical prose, Table~\ref{tab:verification} summarizes the exact provenance of every claim in this manuscript. All code, Lean proofs, certificates, and figure-generation scripts are publicly released under the MIT license:
+\begin{center}
+  \url{https://github.com/lluiseriksson/commutator-euler-dyson-trichotomy}
+\end{center}
+
+\begin{table}[ht]
+\centering
+\caption{Exact separation of verification layers for all results in this paper.}
+\label{tab:verification}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Layer & Artifacts & Verified Scope \\
+\midrule
+Lean~4.36.0 & \texttt{lean/CommutatorEuler.lean} & $28$ theorems (\texttt{-DwarningAsError=true}, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}, \\
+(zero imports) & (axiom-audited) & only \texttt{[propext, Quot.sound]} or \texttt{[]}): Euler monomial, Selberg \\
+ & & telescoping, bidiagonal pivots, Weyl ratios $j\!=\!1..6$, $d\!=\!4,5$ floors, \\
+ & & $S_4$ wall, Kramers variance, $\mathrm{Sp}(2)$ witness, $z_4,z_6$ interlacing, $d\!=\!6$ $M_O\!=\!\frac{5}{8}M_U$. \\
+\addlinespace
+Exact-$\Q$ Python & \texttt{python/verify\_zero\_float.py} & $16$ SHA-256 certificates (\texttt{C01}--\texttt{C16}, \texttt{MANIFEST.json}), AST-audited: \\
+(pure stdlib) & ($0$ floats, $0$ \texttt{/}, $0$ \texttt{**}) & bidiagonal rank ($d\!=\!2..12$), $U/O$ Weingarten ($d\!=\!4..10$ \& full $d\!=\!6$), \\
+ & & Pfaffian/det $\beta\!=\!1,2,4$, Sturm chains $z_d^U,z_d^O$ ($d\!=\!2..14$), $576$-elem $H_4$, \\
+ & & $\mathrm{Sp}(2)$ witness, all-$\beta$ $d\!=\!4$, $d\!=\!4$ anticommutator breakdown ($\frac{5}{9}\!\neq\!\frac{5}{6}$). \\
+\addlinespace
+Adversarial Tests & \texttt{tests/test\_adversarial.py} & $79/79$ \texttt{pytest} checks validating all $16$ certificates, SHA-256 hashes, \\
+ & & AST purity, Weingarten/Pfaffian identities, and Sturm root counts. \\
+\addlinespace
+Analytical Proofs & Sections~\ref{sec:rank1}--\ref{sec:dyson} & All-$d$ rank-$1$ factorization, $6$-line Euler law, Rolle interlacing, \\
+(prose) & & ${}_4F_3$ shift, $d\!=\!5$ Lagrange minimization, all-$m$ $\mathrm{Sp}(m)$ shattering. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+We conclude with three concrete open problems directly motivated by our theorems:
+
+\begin{openproblem}[All-$d$ Real-Rootedness of Hypergeometric Kernels $z_d^U$ and Commutators for $d \ge 6$]
+\label{op:all-d-rr}
+By Proposition~\ref{prop:4F3}, $z_d^U$ and $z_d^O$ are strictly real-rooted for $d = 2, \dots, 14$, and by Corollary~\ref{cor:interlacing}, real-rootedness of $z_d^U$ (respectively $p_A \boxminus_d^{U(d)} p_B$) implies real-rootedness of $z_d^O$ (respectively $p_A \boxminus_d^{O(d)} p_B$) for all $d$. Prove that the terminating ${}_4F_3$ polynomial $z_d^U(x)$ in \eqref{eq:4F3-kernels} is real-rooted for \emph{all} $d \ge 2$, and determine whether the triple multiplicative factorization $p_A \boxminus_d^{U(d)} p_B = \Sym(p_A) \boxtimesd \Sym(p_B) \boxtimesd z_d^U$ preserves real-rootedness for all $A, B \in \calH_d(\C)$ when $d \ge 6$.
+\end{openproblem}
+
+\begin{openproblem}[Rank-$1$ Structure and Real-Rootedness for Reduced $\mathrm{Sp}(m)$ Commutators]
+\label{op:sp-reduced}
+Theorem~\ref{thm:dyson-sp}(a) shows that complexified $\mathrm{Sp}(m)$ commutators shatter real-rootedness for every $m \ge 2$, while Theorem~\ref{thm:dyson-sp}(b) establishes the super-unitary Selberg multiplier \eqref{eq:beta4-mult} for the Kramers-reduced polynomial of two quaternionic projections (proved at top degree for all $m \ge 2j$ and Pfaffian-certified for all coefficients at $m = 4, \dots, 8$). Does the Kramers-reduced polynomial $\E_{U \sim \mathrm{Sp}(m)}\det_{\HH}^{1/2}(xI_m - i[A, UBU^*])$ obey Theorem~\ref{thm:rank1}'s universal rank-$1$ factorization and the multiplier law \eqref{eq:beta4-mult} for \emph{arbitrary} $A, B \in \calH_m(\HH)$, and is it real-rooted for all $m$?
+\end{openproblem}
+
+\begin{openproblem}[Higher-Degree $S_d$-Bi-Invariant Walls and $t$-Design Sufficiency]
+\label{op:designs}
+Theorem~\ref{thm:d45-floors} establishes the exact $S_4$-bi-invariant real-rootedness boundary $\gamma_{4,2}^\mu / (\gamma_{4,1}^\mu)^2 \le 9$ (and $\le \frac{144}{25}$ at $d=5$), showing that $2$-design/Hadamard ensembles ($H_4$, ratio $\frac{27}{2}$) can shatter real-rootedness while Haar $O(4)$ and $U(4)$ sit strictly inside the safe region. Since $c_4^\mu$ is a degree-$4$ polynomial in $U$ and $U^*$, any unitary or orthogonal $4$-design reproduces $p_A \boxminus_4^\mu p_B$ identically (and hence is real-rooted). What is the exact minimum design order $t(d)$—or sharp multi-coefficient semialgebraic region in $(\gamma_{d,1}^\mu, \dots, \gamma_{d,\lfloor d/2 \rfloor}^\mu)$—guaranteeing universal real-rootedness of $p_A \boxminus_d^\mu p_B$ for $d \ge 6$?
+\end{openproblem}
+
+\paragraph{AI-Assistance Disclosure.}
+Portions of algebraic exploration, Lean~4.36.0 proof scripting, exact-$\Q$ certificate generation, and manuscript typesetting were assisted by Google Antigravity under human supervision and independent verification of all mathematical proofs and machine-checked artifacts.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

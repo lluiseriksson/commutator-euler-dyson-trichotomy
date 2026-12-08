@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or formal verification artifacts, please cite this work."
+type: software
+title: "The Universal Orthogonal-Unitary Euler-Derivative Law, S_d-Bi-Invariant Rank-1 Factorization, Sharp Degree-4/5 Discriminant Floors, and the Dyson Beta-Trichotomy for Finite Free Commutators"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    email: editor@airr.science
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/lluiseriksson/commutator-euler-dyson-trichotomy"
+keywords:
+  - finite free probability
+  - random matrices
+  - orthogonal group
+  - unitary group
+  - symplectic group
+  - Selberg integral
+  - real-rooted polynomials
+  - Lean 4

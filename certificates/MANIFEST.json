@@ -1,0 +1,84 @@
+{
+  "certificates": {
+    "C01": {
+      "file": "C01.json",
+      "sha256": "3d1575d94b450c1c053afcd6a1c7b108f9ad4027932ab808e67f26458b0dfce8",
+      "title": "Exact Bidiagonal Rank-Nullity Theorem (Pillar 1): dim ker(D_A) = 1 (even k), 0 (odd k)"
+    },
+    "C02": {
+      "file": "C02.json",
+      "sha256": "bb8b707e10e387cf3cd464acee51a6b1d0d3bd97db200ad1174e98a643b80f43",
+      "title": "Exact U(d) Weingarten S_2/S_4 Verification of c2 and Rank-1 c4 (d=4..10)"
+    },
+    "C03": {
+      "file": "C03.json",
+      "sha256": "108761f5569c158294fef0b8ae261da57964e665e13f5c8f5fa08fdf14e28aaa",
+      "title": "Exact O(d) H_4-Collapsed Weingarten Verification of Euler Ratios (d+1)/(d+2) and d/(d+2) (d=4..10)"
+    },
+    "C04": {
+      "file": "C04.json",
+      "sha256": "768fe0b978a03445d1f03c79ba6a8c9c3a3c42c56c9cdeeec3bddf7eca1b0f82",
+      "title": "Exact d=6 Full 4x4 Bilinear Matrix Identity M_O = (5/8) M_U via 11x11 O(6) Weingarten"
+    },
+    "C05": {
+      "file": "C05.json",
+      "sha256": "fe96271a23ec09ef57858f1ed95bc8837e5f624f64d00fe20c62e3c9668e4853",
+      "title": "Exact Halmos-Selberg Telescoping Identity across d=2..20, 1<=j<=floor(d/2)"
+    },
+    "C06": {
+      "file": "C06.json",
+      "sha256": "cf26e183a61cb0fc13111be5a115bcd9ca3663016e50267cf9fb088c452fb2ca",
+      "title": "Exact de Bruijn Pfaffian (O(d)) vs Andreief Determinant (U(d)) Two-Projection Verification (d=4..10)"
+    },
+    "C07": {
+      "file": "C07.json",
+      "sha256": "4a8738a7852e4700f572de3d70b7cada41d4b5bd0e427f665213f09b184ee6e8",
+      "title": "Exact beta=4 Pfaffian Verification of Unified Dyson beta-Multiplier Law (m=4..8)"
+    },
+    "C08": {
+      "file": "C08.json",
+      "sha256": "903a3a06ded69c65091ef4c0cfeb6d1e0ebe7964a38a4430338f894371ad65e3",
+      "title": "Exact Weyl-Koike-Terada Representation Dimension Ratio dim_U/dim_O = (j+1)(d+2-j)/(d+2)"
+    },
+    "C09": {
+      "file": "C09.json",
+      "sha256": "38e0d4bb213ad757c9190918cbe62954049c7564bb6b9f8bc33c13032e7c9b0a",
+      "title": "Sharp Degree-4 and Degree-5 Unitary and Orthogonal Discriminant Floors"
+    },
+    "C10": {
+      "file": "C10.json",
+      "sha256": "6ea051ac1fe31b28938f9c1f29d9f1698965f7d2c90d262c0a3483efe58d1488",
+      "title": "Exact Sturm-Chain Real-Rootedness and Euler Identity for Kernel Polynomials z_d^U, z_d^O (d=2..14)"
+    },
+    "C11": {
+      "file": "C11.json",
+      "sha256": "fd270b324f7ae1ec273af025da7e0d361d5a0c4200fd40d04eb3b35bb876d61f",
+      "title": "Exact 576-Element Walsh-Hadamard S_4-Bi-Invariant Ensemble: Rank-1 (1/3, 3/2) & Shattering (-128/9)"
+    },
+    "C12": {
+      "file": "C12.json",
+      "sha256": "2311c08a88f4cf2e188b9e807fb8e55b8f21774d20bd9dbb50f67990cfa2d9f0",
+      "title": "Exact Sharp S_4-Bi-Invariant Real-Rootedness Threshold gamma_{4,2}/gamma_{4,1}^2 <= 9"
+    },
+    "C13": {
+      "file": "C13.json",
+      "sha256": "88683a26b2214567aa8209e317292c1636180b73ad144c8e4adb6e3195431f5c",
+      "title": "Exact Symplectic Sp(2) (d=4) Kramers-Variance Shattering Witness"
+    },
+    "C14": {
+      "file": "C14.json",
+      "sha256": "aec8691f7f3c4f3a5125b0a02af50e83fc14d007f597dca6d3332ee91ae4ae22",
+      "title": "Exact All-Beta Degree-4 Unified Discriminant Positivity (6*beta+4)/(6*beta+3) > 1"
+    },
+    "C15": {
+      "file": "C15.json",
+      "sha256": "c105603768265a4b5210ca71286c86b32a11a8276010efeb695ae2f9cc963c48",
+      "title": "Exact Anticommutator {A, OBO^T} vs {A, UBU^*} Breakdown of Euler Ratio at d=4"
+    },
+    "C16": {
+      "file": "C16.json",
+      "sha256": "cd2b93b3544f6864ca2704ca77e1876a0ecb5d79ff7173176a80259982a061a8",
+      "title": "AST Zero-Float Exact-Q Self-Audit Certificate"
+    }
+  }
+}

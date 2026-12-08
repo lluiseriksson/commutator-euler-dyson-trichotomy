@@ -1,0 +1,6 @@
+{
+  "all_passed": true,
+  "coefficients_verified": 130,
+  "id": "C06",
+  "title": "Exact de Bruijn Pfaffian (O(d)) vs Andreief Determinant (U(d)) Two-Projection Verification (d=4..10)"
+}

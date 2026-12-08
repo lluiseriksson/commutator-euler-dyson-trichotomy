@@ -1,0 +1,98 @@
+{
+  "all_passed": true,
+  "id": "C10",
+  "rows": [
+    {
+      "d": 2,
+      "euler_poly_exact": true,
+      "m": 1,
+      "sturm_pos_roots_O": 1,
+      "sturm_pos_roots_U": 1
+    },
+    {
+      "d": 3,
+      "euler_poly_exact": true,
+      "m": 1,
+      "sturm_pos_roots_O": 1,
+      "sturm_pos_roots_U": 1
+    },
+    {
+      "d": 4,
+      "euler_poly_exact": true,
+      "m": 2,
+      "sturm_pos_roots_O": 2,
+      "sturm_pos_roots_U": 2
+    },
+    {
+      "d": 5,
+      "euler_poly_exact": true,
+      "m": 2,
+      "sturm_pos_roots_O": 2,
+      "sturm_pos_roots_U": 2
+    },
+    {
+      "d": 6,
+      "euler_poly_exact": true,
+      "m": 3,
+      "sturm_pos_roots_O": 3,
+      "sturm_pos_roots_U": 3
+    },
+    {
+      "d": 7,
+      "euler_poly_exact": true,
+      "m": 3,
+      "sturm_pos_roots_O": 3,
+      "sturm_pos_roots_U": 3
+    },
+    {
+      "d": 8,
+      "euler_poly_exact": true,
+      "m": 4,
+      "sturm_pos_roots_O": 4,
+      "sturm_pos_roots_U": 4
+    },
+    {
+      "d": 9,
+      "euler_poly_exact": true,
+      "m": 4,
+      "sturm_pos_roots_O": 4,
+      "sturm_pos_roots_U": 4
+    },
+    {
+      "d": 10,
+      "euler_poly_exact": true,
+      "m": 5,
+      "sturm_pos_roots_O": 5,
+      "sturm_pos_roots_U": 5
+    },
+    {
+      "d": 11,
+      "euler_poly_exact": true,
+      "m": 5,
+      "sturm_pos_roots_O": 5,
+      "sturm_pos_roots_U": 5
+    },
+    {
+      "d": 12,
+      "euler_poly_exact": true,
+      "m": 6,
+      "sturm_pos_roots_O": 6,
+      "sturm_pos_roots_U": 6
+    },
+    {
+      "d": 13,
+      "euler_poly_exact": true,
+      "m": 6,
+      "sturm_pos_roots_O": 6,
+      "sturm_pos_roots_U": 6
+    },
+    {
+      "d": 14,
+      "euler_poly_exact": true,
+      "m": 7,
+      "sturm_pos_roots_O": 7,
+      "sturm_pos_roots_U": 7
+    }
+  ],
+  "title": "Exact Sturm-Chain Real-Rootedness and Euler Identity for Kernel Polynomials z_d^U, z_d^O (d=2..14)"
+}

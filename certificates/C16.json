@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "audit": {
+    "clean": true,
+    "div_ops": 0,
+    "float_calls": 0,
+    "float_literals": 0,
+    "limit_denom_calls": 0,
+    "pow_ops": 0
+  },
+  "id": "C16",
+  "title": "AST Zero-Float Exact-Q Self-Audit Certificate"
+}
